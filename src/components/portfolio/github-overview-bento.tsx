@@ -58,7 +58,7 @@ export function GithubOverviewBento({
 
   if (!stats) {
     return (
-      <div className="border-4 border-black bg-card p-6 text-center font-black uppercase shadow-retro-md">
+      <div className="border border-border bg-card p-6 text-center font-black uppercase shadow-retro-md">
         GitHub overview is unavailable right now.
       </div>
     );
@@ -107,42 +107,42 @@ export function GithubOverviewBento({
             <Badge
               data-gh-pill
               variant="surface"
-              className="justify-center border-2 border-black bg-[#ffe08a] px-3 py-3 text-center text-sm font-black uppercase text-black"
+              className="justify-center border border-border bg-muted px-3 py-3 text-center text-sm font-black uppercase text-foreground"
             >
               Followers {stats.followers}
             </Badge>
             <Badge
               data-gh-pill
               variant="surface"
-              className="justify-center border-2 border-black bg-[#8cf5ff] px-3 py-3 text-center text-sm font-black uppercase text-black"
+              className="justify-center border border-border bg-muted px-3 py-3 text-center text-sm font-black uppercase text-foreground"
             >
               Following {stats.following}
             </Badge>
             <Badge
               data-gh-pill
               variant="surface"
-              className="justify-center border-2 border-black bg-[#b7ff66] px-3 py-3 text-center text-sm font-black uppercase text-black"
+              className="justify-center border border-border bg-muted px-3 py-3 text-center text-sm font-black uppercase text-foreground"
             >
               Repos {stats.totalRepositories}
             </Badge>
             <Badge
               data-gh-pill
               variant="surface"
-              className="justify-center border-2 border-black bg-[#ffd146] px-3 py-3 text-center text-sm font-black uppercase text-black"
+              className="justify-center border border-border bg-muted px-3 py-3 text-center text-sm font-black uppercase text-foreground"
             >
               Stars {stats.totalStars}
             </Badge>
             <Badge
               data-gh-pill
               variant="surface"
-              className="justify-center border-2 border-black bg-[#ff9ac2] px-3 py-3 text-center text-sm font-black uppercase text-black"
+              className="justify-center border border-border bg-muted px-3 py-3 text-center text-sm font-black uppercase text-foreground"
             >
               Forks {stats.totalForks}
             </Badge>
             <Badge
               data-gh-pill
               variant="surface"
-              className="justify-center border-2 border-black bg-[#c6a8ff] px-3 py-3 text-center text-sm font-black uppercase text-black"
+              className="justify-center border border-border bg-muted px-3 py-3 text-center text-sm font-black uppercase text-foreground"
             >
               Watch {stats.totalWatchers}
             </Badge>
@@ -157,20 +157,20 @@ export function GithubOverviewBento({
           <p className="mt-1 text-xs font-bold uppercase text-muted-foreground">
             Contribution snake graph, live from GitHub profile output.
           </p>
-          <div className="mt-4 overflow-hidden border-4 border-black bg-muted p-2 shadow-retro-sm sm:p-3">
+          <div className="mt-4 overflow-hidden border border-border bg-muted p-2 shadow-retro-sm sm:p-3">
             {githubSnakeGraphUrl ? (
               <Image
                 src={githubSnakeGraphUrl}
                 alt="Daniel Salas GitHub contribution snake graph"
                 width={1200}
                 height={260}
-                className="h-auto w-full border-2 border-black bg-card"
+                className="h-auto w-full border border-border bg-card"
                 priority={false}
                 loading="lazy"
                 unoptimized
               />
             ) : (
-              <div className="flex min-h-40 items-center justify-center border-2 border-black bg-card p-4 text-center font-black uppercase text-muted-foreground">
+              <div className="flex min-h-40 items-center justify-center border border-border bg-card p-4 text-center font-black uppercase text-muted-foreground">
                 GitHub contribution graph is not configured.
               </div>
             )}
@@ -178,7 +178,7 @@ export function GithubOverviewBento({
           <Button
             asChild
             variant="secondary"
-            className="mt-4 w-full border-4 border-black uppercase sm:w-auto"
+            className="mt-4 w-full border border-border uppercase sm:w-auto"
           >
             <Link href={githubUrl} target="_blank" rel="noreferrer noopener">
               View Full GitHub Profile

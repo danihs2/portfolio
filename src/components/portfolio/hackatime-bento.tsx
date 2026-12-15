@@ -41,7 +41,7 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
 
   if (!stats) {
     return (
-      <div className="border-4 border-black bg-card p-6 text-center font-bold uppercase shadow-retro-md">
+      <div className="border border-border bg-card p-6 text-center font-bold uppercase shadow-retro-md">
         {providerName} data is unavailable right now. Please check server API
         key.
       </div>
@@ -150,9 +150,9 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
               valueFormatter={(value) => `${value}h`}
             />
           ) : stats.hasActivity ? (
-            <div className="h-64 border-4 border-black bg-muted" />
+            <div className="h-64 border border-border bg-muted" />
           ) : (
-            <div className="flex h-64 items-center justify-center border-4 border-black bg-muted p-4 text-center text-sm font-black uppercase">
+            <div className="flex h-64 items-center justify-center border border-border bg-muted p-4 text-center text-sm font-black uppercase">
               No coding activity recorded in the last 7 days.
             </div>
           )}
@@ -171,9 +171,9 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
               valueFormatter={(value) => `${value}h`}
             />
           ) : stats.hasActivity ? (
-            <div className="h-64 border-4 border-black bg-muted" />
+            <div className="h-64 border border-border bg-muted" />
           ) : (
-            <div className="flex h-64 items-center justify-center border-4 border-black bg-muted p-4 text-center text-sm font-black uppercase">
+            <div className="flex h-64 items-center justify-center border border-border bg-muted p-4 text-center text-sm font-black uppercase">
               No language usage available for this period.
             </div>
           )}
@@ -194,7 +194,7 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
             href="https://heatmap.shymike.dev/?id=30609&timezone=UTC"
             target="_blank"
             rel="noreferrer noopener"
-            className="mt-4 block border-4 border-black bg-muted p-2 shadow-retro-sm"
+            className="mt-4 block border border-border bg-muted p-2 shadow-retro-sm"
             aria-label="Open Hack Club streak heatmap"
           >
             <Image
@@ -202,13 +202,13 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
               alt="Daniel Salas Hack Club streak heatmap"
               width={1200}
               height={260}
-              className="h-auto w-full border-2 border-black bg-card"
+              className="h-auto w-full border border-border bg-card"
               loading="lazy"
               unoptimized
             />
           </Link>
         )}
-        <Button asChild className="mt-4 w-full border-4 border-black uppercase">
+        <Button asChild className="mt-4 w-full border border-border uppercase">
           <Link href={providerLink} target="_blank" rel="noreferrer noopener">
             View {providerName} Profile
           </Link>
@@ -225,7 +225,7 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
               {stats.topLanguages.map((language) => (
                 <li
                   key={language.name}
-                  className="flex items-center justify-between border-2 border-black bg-muted px-3 py-2 font-bold uppercase"
+                  className="flex items-center justify-between border border-border bg-muted px-3 py-2 font-bold uppercase"
                 >
                   <span>{language.name}</span>
                   <AnimatedNumberTicker
@@ -238,7 +238,7 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
             </ul>
           </div>
         ) : (
-          <div className="mt-4 border-2 border-black bg-muted px-3 py-4 text-center text-sm font-black uppercase">
+          <div className="mt-4 border border-border bg-muted px-3 py-4 text-center text-sm font-black uppercase">
             No language breakdown for this date range.
           </div>
         )}
@@ -249,7 +249,7 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
           {providerName} Validation Snapshot
         </p>
         <div className="mt-4 space-y-2">
-          <div className="flex items-center justify-between border-2 border-black bg-muted px-3 py-2 font-bold uppercase">
+          <div className="flex items-center justify-between border border-border bg-muted px-3 py-2 font-bold uppercase">
             <span>Grand Total</span>
             <AnimatedNumberTicker
               value={totalHours.value}
@@ -257,7 +257,7 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
               suffix={totalHours.suffix ? ` ${totalHours.suffix}` : "h"}
             />
           </div>
-          <div className="flex items-center justify-between border-2 border-black bg-muted px-3 py-2 font-bold uppercase">
+          <div className="flex items-center justify-between border border-border bg-muted px-3 py-2 font-bold uppercase">
             <span>Daily Average</span>
             <AnimatedNumberTicker
               value={dailyAverage.value}
@@ -267,7 +267,7 @@ export function HackatimeBento({ stats }: { stats: HackatimePayload | null }) {
               }
             />
           </div>
-          <div className="flex items-center justify-between border-2 border-black bg-muted px-3 py-2 font-bold uppercase">
+          <div className="flex items-center justify-between border border-border bg-muted px-3 py-2 font-bold uppercase">
             <span>Today Seconds</span>
             <span>{stats.todaySeconds}</span>
           </div>

@@ -229,7 +229,7 @@ export function RetroCodeShowcase() {
         data-matrix-grid-item
       >
         <Card
-          className="border-4 border-black bg-card shadow-retro-md lg:col-span-1"
+          className="border border-border bg-card shadow-retro-md lg:col-span-1"
           data-matrix-grid-item
         >
           <Card.Header>
@@ -244,7 +244,7 @@ export function RetroCodeShowcase() {
                   key={item.title}
                   data-stack-card
                   data-stack-primary={idx === 0 ? "true" : "false"}
-                  className={`absolute inset-x-0 top-0 border-4 border-black bg-muted p-3 shadow-retro-sm transition-all duration-500 ${stackSlotClasses[idx]}`}
+                  className={`absolute inset-x-0 top-0 border border-border bg-muted p-3 shadow-retro-sm transition-all duration-500 ${stackSlotClasses[idx]}`}
                 >
                   <p className="font-display text-lg uppercase">{item.title}</p>
                   <p className="mt-2 text-sm font-bold leading-relaxed">
@@ -257,7 +257,7 @@ export function RetroCodeShowcase() {
         </Card>
 
         <Card
-          className="border-4 border-black bg-card shadow-retro-md lg:col-span-2"
+          className="border border-border bg-card shadow-retro-md lg:col-span-2"
           data-matrix-grid-item
         >
           <Card.Header>
@@ -273,7 +273,7 @@ export function RetroCodeShowcase() {
             <div className="flex flex-wrap gap-2">
               <Button
                 variant={activeSnippet === "next" ? "default" : "secondary"}
-                className="border-4 border-black uppercase"
+                className="border border-border uppercase"
                 onClick={() => setActiveSnippet("next")}
                 data-snippet-tab="next"
               >
@@ -281,7 +281,7 @@ export function RetroCodeShowcase() {
               </Button>
               <Button
                 variant={activeSnippet === "query" ? "default" : "secondary"}
-                className="border-4 border-black uppercase"
+                className="border border-border uppercase"
                 onClick={() => setActiveSnippet("query")}
                 data-snippet-tab="query"
               >
@@ -289,7 +289,7 @@ export function RetroCodeShowcase() {
               </Button>
               <Button
                 variant={activeSnippet === "store" ? "default" : "secondary"}
-                className="border-4 border-black uppercase"
+                className="border border-border uppercase"
                 onClick={() => setActiveSnippet("store")}
                 data-snippet-tab="store"
               >
@@ -299,7 +299,7 @@ export function RetroCodeShowcase() {
 
             <div
               ref={codeRef}
-              className="border-4 border-black bg-black p-4 text-[#7BFF6A] shadow-retro-sm"
+              className="border border-border bg-black p-4 text-[#7BFF6A] shadow-retro-sm"
             >
               <pre className="overflow-x-auto text-xs leading-relaxed sm:text-sm">
                 <code>{snippets[activeSnippet]}</code>
@@ -322,7 +322,7 @@ export function RetroCodeShowcase() {
               data-flip-card
             >
               <div
-                className={`retro-flip-inner relative h-full w-full border-4 border-black shadow-retro-md ${isFlipped ? "is-flipped" : ""}`}
+                className={`retro-flip-inner relative h-full w-full border border-border shadow-retro-md ${isFlipped ? "is-flipped" : ""}`}
               >
                 <div className="retro-flip-face absolute inset-0 flex items-center justify-center bg-primary p-4">
                   <p className="font-display text-2xl uppercase text-primary-foreground">

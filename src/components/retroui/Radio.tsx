@@ -2,7 +2,7 @@ import * as RadioPrimitive from "@radix-ui/react-radio-group";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const radioVariants = cva("border-border border-2", {
+const radioVariants = cva("border-border border", {
   variants: {
     variant: {
       default: "",
@@ -24,8 +24,8 @@ const radioVariants = cva("border-border border-2", {
 const radioIndicatorVariants = cva("flex ", {
   variants: {
     variant: {
-      default: "bg-primary border-2 border-border",
-      outline: "border-2 border-border",
+      default: "bg-primary border border-border",
+      outline: "border border-border",
       solid: "bg-border",
     },
     size: {

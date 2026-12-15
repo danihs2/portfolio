@@ -35,7 +35,7 @@ export default async function AdminOverviewPage() {
         ].map((item) => (
           <Card
             key={item.label}
-            className="border-4 border-black bg-card shadow-retro-md"
+            className="border border-border bg-card shadow-retro-md"
           >
             <Card.Content className="space-y-2">
               <p className="text-sm font-black uppercase text-muted-foreground">
@@ -48,7 +48,7 @@ export default async function AdminOverviewPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card className="border-4 border-black bg-card shadow-retro-md">
+        <Card className="border border-border bg-card shadow-retro-md">
           <Card.Header>
             <Card.Title className="font-display text-2xl uppercase">
               Latest Contact
@@ -73,14 +73,14 @@ export default async function AdminOverviewPage() {
             <Button
               asChild
               variant="secondary"
-              className="border-4 border-black shadow-retro-sm uppercase"
+              className="border border-border shadow-retro-sm uppercase"
             >
               <Link href="/admin/contacts">Open Contacts</Link>
             </Button>
           </Card.Content>
         </Card>
 
-        <Card className="border-4 border-black bg-card shadow-retro-md">
+        <Card className="border border-border bg-card shadow-retro-md">
           <Card.Header>
             <Card.Title className="font-display text-2xl uppercase">
               Latest Blog Update
@@ -105,7 +105,7 @@ export default async function AdminOverviewPage() {
             <Button
               asChild
               variant="secondary"
-              className="border-4 border-black shadow-retro-sm uppercase"
+              className="border border-border shadow-retro-sm uppercase"
             >
               <Link href="/admin/blog">Open Blog</Link>
             </Button>

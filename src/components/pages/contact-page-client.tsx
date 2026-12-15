@@ -44,7 +44,7 @@ export function ContactPageClient() {
   return (
     <div ref={pageRef} className="space-y-6 pb-16">
       <section
-        className="border-4 border-black bg-card p-4 shadow-retro-lg sm:p-6 md:p-8"
+        className="border border-border bg-card p-4 shadow-retro-lg sm:p-6 md:p-8"
         data-contact-reveal
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -85,7 +85,7 @@ export function ContactPageClient() {
         ].map((item) => (
           <Card
             key={item.title}
-            className="border-4 border-black bg-card shadow-retro-md"
+            className="border border-border bg-card shadow-retro-md"
           >
             <Card.Content className="space-y-3">
               <item.icon className="h-5 w-5" />
@@ -97,13 +97,13 @@ export function ContactPageClient() {
       </section>
 
       <section
-        className="border-4 border-black bg-secondary p-6 shadow-retro-lg md:p-8"
+        className="border border-border bg-secondary p-6 shadow-retro-lg md:p-8"
         data-contact-reveal
       >
         <h2 className="font-display text-3xl uppercase text-secondary-foreground sm:text-4xl">
           Project Inquiry Form
         </h2>
-        <div className="mt-5 border-4 border-black bg-background p-4 shadow-retro-md">
+        <div className="mt-5 border border-border bg-background p-4 shadow-retro-md">
           <ContactForm />
         </div>
       </section>
@@ -116,7 +116,7 @@ export function ContactPageClient() {
           <Button
             asChild
             variant="secondary"
-            className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+            className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
           >
             <Link href={linkedinUrl} target="_blank" rel="noreferrer noopener">
               Connect on LinkedIn
@@ -124,7 +124,7 @@ export function ContactPageClient() {
           </Button>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <Card className="border-4 border-black bg-card shadow-retro-md">
+          <Card className="border border-border bg-card shadow-retro-md">
             <Card.Header>
               <Card.Title className="font-display text-2xl uppercase">
                 Email Collaboration
@@ -137,13 +137,13 @@ export function ContactPageClient() {
               </p>
               <Button
                 asChild
-                className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+                className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
               >
                 <Link href="mailto:danielhachac@gmail.com">Email Now</Link>
               </Button>
             </Card.Content>
           </Card>
-          <Card className="border-4 border-black bg-card shadow-retro-md">
+          <Card className="border border-border bg-card shadow-retro-md">
             <Card.Header>
               <Card.Title className="font-display text-2xl uppercase">
                 LinkedIn Networking
@@ -157,7 +157,7 @@ export function ContactPageClient() {
               <Button
                 asChild
                 variant="secondary"
-                className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+                className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
               >
                 <Link
                   href={linkedinUrl}
@@ -180,7 +180,7 @@ export function ContactPageClient() {
           {contactFaqItems.map((item) => (
             <Card
               key={item.question}
-              className="border-4 border-black bg-card shadow-retro-md"
+              className="border border-border bg-card shadow-retro-md"
             >
               <Card.Header>
                 <Card.Title className="font-display text-xl uppercase">

@@ -8,7 +8,7 @@ export default function AdminNewBlogPostPage() {
       <h1 className="font-display text-3xl uppercase sm:text-4xl">
         New Blog Post
       </h1>
-      <Card className="block w-full border-4 border-black bg-card shadow-retro-md">
+      <Card className="block w-full border border-border bg-card shadow-retro-md">
         <Card.Content>
           <BlogPostEditor
             action={createBlogPostAction}

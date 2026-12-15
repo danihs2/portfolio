@@ -57,7 +57,7 @@ export function HomeEngagementModel() {
         {models.map((model) => (
           <Card
             key={model.title}
-            className="h-full border-4 border-black bg-card shadow-retro-md"
+            className="h-full border border-border bg-card shadow-retro-md"
           >
             <Card.Header>
               <Card.Title className="font-display text-2xl uppercase">
@@ -72,7 +72,7 @@ export function HomeEngagementModel() {
                 {model.bullets.map((bullet) => (
                   <li
                     key={bullet}
-                    className="border-l-4 border-black pl-3 text-sm font-medium leading-relaxed"
+                    className="border-l border-border pl-3 text-sm font-medium leading-relaxed"
                   >
                     {bullet}
                   </li>

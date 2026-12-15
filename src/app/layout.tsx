@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bungee, Press_Start_2P, Space_Grotesk } from "next/font/google";
+import { Bungee, Inter, JetBrains_Mono, Press_Start_2P } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import { AnimePageAnimator } from "@/components/layout/anime-page-animator";
@@ -16,8 +16,13 @@ import {
   siteUrl,
 } from "@/lib/site-config";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -102,8 +107,8 @@ export const metadata: Metadata = {
 export function generateViewport(): Viewport {
   return {
     themeColor: [
-      { media: "(prefers-color-scheme: light)", color: "#ff7a00" },
-      { media: "(prefers-color-scheme: dark)", color: "#ff9d00" },
+      { media: "(prefers-color-scheme: light)", color: "#eceef3" },
+      { media: "(prefers-color-scheme: dark)", color: "#1b1817" },
     ],
     colorScheme: "light dark",
   };
@@ -150,11 +155,6 @@ export default function RootLayout({
       url: siteUrl,
     },
     sameAs: [githubUrl, linkedinUrl, contactMailtoUrl],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteUrl}/project?query={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 
   const organizationJsonLd = {
@@ -172,7 +172,7 @@ export default function RootLayout({
 
   const shellFallback = (
     <div className="fixed inset-0 z-80 flex items-center justify-center bg-background px-4">
-      <div className="w-full max-w-lg border-4 border-black bg-card p-4 shadow-retro-lg sm:p-6">
+      <div className="w-full max-w-lg border border-border bg-card p-4 shadow-retro-lg sm:p-6">
         <p className="font-pixel text-2xl uppercase text-foreground sm:text-3xl">
           Daniel Salas
         </p>
@@ -180,8 +180,8 @@ export default function RootLayout({
           Loading workspace
           <span className="animate-dots" />
         </p>
-        <div className="mt-5 h-7 border-4 border-black bg-muted p-1 sm:h-8">
-          <div className="h-full w-full animate-pulse border-2 border-black bg-primary" />
+        <div className="mt-5 h-7 border border-border bg-muted p-1 sm:h-8">
+          <div className="h-full w-full animate-pulse border border-border bg-primary" />
         </div>
       </div>
     </div>
@@ -217,15 +217,15 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${bungee.variable} ${pressStart.variable} antialiased`}
+        className={`${inter.variable} ${jetbrainsMono.variable} ${bungee.variable} ${pressStart.variable} antialiased`}
       >
         <Suspense fallback={shellFallback}>
           <ThemeProvider>
             <RouteProgressBar />
             <AnimePageAnimator />
-            <div className="relative flex min-h-screen flex-col overflow-x-hidden">
+            <div className="relative flex min-h-screen flex-col overflow-x-clip">
               <Navbar />
-              <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-24 sm:pt-28">
+              <main className="mx-auto w-full max-w-4xl flex-1 px-6 pb-16 pt-10">
                 {children}
               </main>
               <Footer />

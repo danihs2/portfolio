@@ -90,7 +90,7 @@ export function ThemeToggle({
       <button
         type="button"
         aria-label="Toggle theme"
-        className="h-11 w-11 border-4 border-black bg-card shadow-retro"
+        className={cn("h-11 w-11 border border-border bg-card shadow-retro", className)}
       />
     );
   }
@@ -101,7 +101,7 @@ export function ThemeToggle({
       ref={buttonRef}
       onClick={toggleTheme}
       className={cn(
-        "inline-flex h-11 w-11 items-center justify-center border-4 border-black bg-card text-card-foreground shadow-retro transition-transform hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-none active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
+        "inline-flex h-11 w-11 items-center justify-center border border-border bg-card text-card-foreground shadow-retro transition-transform hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-none active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
         className,
       )}
       aria-label="Toggle theme"

@@ -91,27 +91,27 @@ export function SystemStatusPanel({
   };
 
   return (
-    <Card className="w-full border-4 border-black bg-card shadow-retro-lg">
+    <Card className="w-full border border-border bg-card shadow-retro-lg">
       <Card.Header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge
             variant="surface"
             size="sm"
-            className="border-2 border-black font-black uppercase"
+            className="border border-border font-black uppercase"
           >
             {mode === "not-found" ? "Route Missing" : "Runtime Guard"}
           </Badge>
           <Badge
             variant="outline"
             size="sm"
-            className="border-2 border-black bg-muted font-black uppercase"
+            className="border border-border bg-muted font-black uppercase"
           >
             Retries {retryCount}
           </Badge>
           <Badge
             variant="outline"
             size="sm"
-            className="border-2 border-black bg-muted font-black uppercase"
+            className="border border-border bg-muted font-black uppercase"
           >
             Path {lastPath}
           </Badge>
@@ -135,7 +135,7 @@ export function SystemStatusPanel({
         {mode === "error" ? (
           <Alert
             status="warning"
-            className="border-2 border-black bg-accent text-accent-foreground"
+            className="border border-border bg-accent text-accent-foreground"
           >
             <Alert.Title className="font-black uppercase">
               Error Digest
@@ -146,7 +146,7 @@ export function SystemStatusPanel({
           </Alert>
         ) : null}
 
-        <div className="space-y-2 border-4 border-black bg-muted p-3 sm:p-4">
+        <div className="space-y-2 border border-border bg-muted p-3 sm:p-4">
           <p className="font-pixel text-xs uppercase sm:text-sm">
             System Navigation Tips
           </p>
@@ -168,7 +168,7 @@ export function SystemStatusPanel({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Button asChild className="w-full border-4 border-black uppercase">
+          <Button asChild className="w-full border border-border uppercase">
             <Link href="/">
               <Home className="h-4 w-4" />
               Home
@@ -177,9 +177,9 @@ export function SystemStatusPanel({
           <Button
             asChild
             variant="secondary"
-            className="w-full border-4 border-black uppercase"
+            className="w-full border border-border uppercase"
           >
-            <Link href="/project">
+            <Link href="/">
               <Compass className="h-4 w-4" />
               Projects
             </Link>
@@ -187,7 +187,7 @@ export function SystemStatusPanel({
           <Button
             asChild
             variant="outline"
-            className="w-full border-4 border-black uppercase"
+            className="w-full border border-border uppercase"
           >
             <Link href="/contact">
               <LifeBuoy className="h-4 w-4" />
@@ -197,7 +197,7 @@ export function SystemStatusPanel({
           <Button
             type="button"
             variant="outline"
-            className="w-full border-4 border-black uppercase"
+            className="w-full border border-border uppercase"
             onClick={handleRetry}
           >
             <RefreshCw className="h-4 w-4" />
@@ -209,7 +209,7 @@ export function SystemStatusPanel({
           <Button
             type="button"
             variant="secondary"
-            className="border-4 border-black uppercase"
+            className="border border-border uppercase"
             disabled={reportMutation.isPending}
             onClick={() => {
               reportMutation.reset();
@@ -223,7 +223,7 @@ export function SystemStatusPanel({
           <Button
             type="button"
             variant="outline"
-            className="border-4 border-black uppercase"
+            className="border border-border uppercase"
             disabled={retryCount === 0}
             onClick={clearRetryCount}
           >
@@ -234,7 +234,7 @@ export function SystemStatusPanel({
         {reportMutation.data ? (
           <Alert
             status="success"
-            className="border-2 border-black bg-secondary text-secondary-foreground"
+            className="border border-border bg-secondary text-secondary-foreground"
           >
             <Alert.Title className="font-black uppercase">
               Ticket Created

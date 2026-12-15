@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   outputFileTracingRoot: process.cwd(),
   reactCompiler: true,
+  async redirects() {
+    return [
+      { source: "/project", destination: "/", permanent: true },
+      { source: "/projects", destination: "/", permanent: true },
+    ];
+  },
   images: {
     qualities: [65, 75],
     remotePatterns: [

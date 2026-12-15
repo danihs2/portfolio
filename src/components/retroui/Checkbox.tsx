@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Check } from "@/components/retroui/icons";
 import { cn } from "@/lib/utils";
 
-const checkboxVariants = cva("border-2 rounded", {
+const checkboxVariants = cva("border rounded", {
   variants: {
     variant: {
       default:

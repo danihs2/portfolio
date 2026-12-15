@@ -37,7 +37,7 @@ export function BentoCard({
       transition={{ duration: 0.3 }}
       whileHover={{ x: 4, y: 4, boxShadow: "0px 0px 0px rgba(0,0,0,1)" }}
       className={cn(
-        "rounded-none border-4 border-black bg-card p-4 text-card-foreground shadow-retro-md",
+        "rounded-none border border-border bg-card p-4 text-card-foreground shadow-retro-md",
         className,
       )}
     >

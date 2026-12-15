@@ -8,6 +8,7 @@ export type PortfolioProject = {
   stack: string[];
   outcomes: string[];
   liveUrl?: string;
+  flow: string[];
 };
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -27,6 +28,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Improved search visibility through structured data and performance work.",
     ],
     liveUrl: "https://www.norcaltreeconnect.com/",
+    flow: ["Visitor", "Next.js SSR", "Supabase", "Lead capture"],
   },
   {
     slug: "iave-capufe",
@@ -43,6 +45,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Improved reliability of external transaction processing.",
       "Supported production-facing enterprise workflows under operational constraints.",
     ],
+    flow: ["Payment gateway", "Webhook", "PHP REST API", "Transaction records"],
   },
   {
     slug: "vrm-supplier-portal",
@@ -60,6 +63,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Reduced friction between implementation and deployment cycles.",
     ],
     liveUrl: "https://pcb.vrm-bi.com/",
+    flow: ["Commit", "CI/CD", "Deploy", "Next.js portal"],
   },
   {
     slug: "efecto-web",
@@ -77,6 +81,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Delivered a practical full-stack product for day-to-day business operations.",
     ],
     liveUrl: "https://billarefecto.com/",
+    flow: ["Next.js UI", "Django API", "Database", "Admin workflow"],
   },
   {
     slug: "menuflow-pos-analytics",
@@ -94,6 +99,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Deployed and maintained the platform on VPS infrastructure.",
     ],
     liveUrl: "http://dev-menuflow.dani-flow.com/",
+    flow: ["Next.js UI", "Node.js API", "PostgreSQL", "Linux VPS"],
   },
   {
     slug: "portfolio-platform",
@@ -110,5 +116,6 @@ export const portfolioProjects: PortfolioProject[] = [
       "Includes protected admin workflows and database-backed forms.",
       "Acts as a maintainable platform rather than a static profile site.",
     ],
+    flow: ["Next.js", "API routes", "Prisma", "PostgreSQL / SMTP"],
   },
 ];

@@ -28,7 +28,7 @@ export default async function AdminContactsPage() {
         {contacts.map((contact) => (
           <Card
             key={contact.id}
-            className="border-4 border-black bg-card shadow-retro-md"
+            className="border border-border bg-card shadow-retro-md"
           >
             <Card.Content className="space-y-3">
               <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
@@ -76,7 +76,7 @@ export default async function AdminContactsPage() {
         ))}
 
         {contacts.length === 0 ? (
-          <Card className="border-4 border-black bg-card shadow-retro-md">
+          <Card className="border border-border bg-card shadow-retro-md">
             <Card.Content>
               <p className="font-medium">No contact submissions have been stored yet.</p>
             </Card.Content>

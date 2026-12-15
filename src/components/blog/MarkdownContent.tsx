@@ -37,7 +37,7 @@ function renderInline(value: string, keyPrefix: string): ReactNode[] {
         <a
           key={key}
           href={safeHref(match[3])}
-          className="font-black underline underline-offset-4"
+          className="underline underline-offset-4"
           target={match[3].startsWith("http") ? "_blank" : undefined}
           rel={match[3].startsWith("http") ? "noreferrer noopener" : undefined}
         >
@@ -46,7 +46,7 @@ function renderInline(value: string, keyPrefix: string): ReactNode[] {
       );
     } else if (match[4]) {
       nodes.push(
-        <strong key={key} className="font-black">
+        <strong key={key} className="font-semibold">
           {renderInline(match[4], `${key}-strong`)}
         </strong>,
       );
@@ -60,7 +60,7 @@ function renderInline(value: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <code
           key={key}
-          className="border-2 border-black bg-muted px-1 py-0.5 font-mono text-sm"
+          className="border border-border bg-muted px-1 py-0.5 font-mono text-sm"
         >
           {match[6]}
         </code>,
@@ -134,7 +134,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     }
 
     if (/^---+$/.test(trimmed)) {
-      nodes.push(<hr key={`hr-${index}`} className="border-2 border-black" />);
+      nodes.push(<hr key={`hr-${index}`} className="border border-border" />);
       index += 1;
       continue;
     }
@@ -144,19 +144,19 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
       const text = renderInline(heading[2], `heading-${index}`);
       if (heading[1].length === 1) {
         nodes.push(
-          <h2 key={`h1-${index}`} className="font-display text-3xl uppercase">
+          <h2 key={`h1-${index}`} className="text-2xl font-semibold tracking-tight">
             {text}
           </h2>,
         );
       } else if (heading[1].length === 2) {
         nodes.push(
-          <h3 key={`h2-${index}`} className="font-display text-2xl uppercase">
+          <h3 key={`h2-${index}`} className="text-xl font-semibold tracking-tight">
             {text}
           </h3>,
         );
       } else {
         nodes.push(
-          <h4 key={`h3-${index}`} className="font-display text-xl uppercase">
+          <h4 key={`h3-${index}`} className="text-lg font-semibold">
             {text}
           </h4>,
         );
@@ -183,7 +183,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
       nodes.push(
         <blockquote
           key={`quote-${index}`}
-          className="border-l-4 border-black bg-muted px-4 py-3 font-black"
+          className="border-l border-border pl-4 text-muted-foreground"
         >
           {renderInline(trimmed.slice(2), `quote-${index}`)}
         </blockquote>,
@@ -221,5 +221,5 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     return <p className="font-medium text-muted-foreground">No content yet.</p>;
   }
 
-  return <div className="space-y-5 font-medium leading-relaxed">{nodes}</div>;
+  return <div className="space-y-5 leading-relaxed">{nodes}</div>;
 }

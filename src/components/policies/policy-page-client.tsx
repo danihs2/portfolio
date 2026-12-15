@@ -21,7 +21,7 @@ export function PolicyPageClient({
   return (
     <div className="space-y-6 pb-16">
       <section
-        className="border-4 border-black bg-card p-6 shadow-retro-lg md:p-8"
+        className="border border-border bg-card p-6 shadow-retro-lg md:p-8"
         data-anim="item"
       >
         <h1 className="font-pixel text-4xl uppercase sm:text-5xl">
@@ -38,7 +38,7 @@ export function PolicyPageClient({
           {sections.map((section) => (
             <Card
               key={section.title}
-              className="border-4 border-black bg-card shadow-retro-md"
+              className="border border-border bg-card shadow-retro-md"
             >
               <Card.Header>
                 <Card.Title className="font-display text-xl uppercase">

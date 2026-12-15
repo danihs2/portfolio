@@ -35,23 +35,23 @@ export function AboutTimeline({ items }: { items: TimelineItem[] }) {
               className="relative grid gap-4 md:grid-cols-2"
             >
               <div className="absolute left-1/2 top-8 hidden -translate-x-1/2 md:flex">
-                <span className="inline-flex h-4 w-4 rounded-full border-2 border-black bg-primary shadow-retro-sm" />
+                <span className="inline-flex h-4 w-4 rounded-full border border-border bg-primary shadow-retro-sm" />
               </div>
 
               <div className={isLeft ? "md:pr-8" : "md:col-start-2 md:pl-8"}>
-                <Card className="w-full border-4 border-black bg-card shadow-retro-md">
+                <Card className="w-full border border-border bg-card shadow-retro-md">
                   <Card.Header>
                     <div
                       className={`mb-2 hidden md:flex ${isLeft ? "justify-end" : "justify-start"}`}
                     >
-                      <span className="inline-flex items-center gap-2 border-2 border-black bg-primary px-2 py-0.5 text-xs font-black uppercase shadow-retro-sm">
-                        <span className="inline-flex h-2.5 w-2.5 rounded-full border border-black bg-card" />
+                      <span className="inline-flex items-center gap-2 border border-border bg-primary px-2 py-0.5 text-xs font-black uppercase shadow-retro-sm">
+                        <span className="inline-flex h-2.5 w-2.5 rounded-full border border-border bg-card" />
                         {year}
                       </span>
                     </div>
                     <div className="mb-1 md:hidden">
-                      <span className="inline-flex items-center gap-2 border-2 border-black bg-primary px-2 py-0.5 text-xs font-black uppercase shadow-retro-sm">
-                        <span className="inline-flex h-2.5 w-2.5 rounded-full border border-black bg-card" />
+                      <span className="inline-flex items-center gap-2 border border-border bg-primary px-2 py-0.5 text-xs font-black uppercase shadow-retro-sm">
+                        <span className="inline-flex h-2.5 w-2.5 rounded-full border border-border bg-card" />
                         {year}
                       </span>
                     </div>
@@ -82,7 +82,7 @@ export function AboutTimeline({ items }: { items: TimelineItem[] }) {
                         {item.highlights.map((point) => (
                           <li
                             key={point}
-                            className="border-l-4 border-black pl-3 text-sm font-medium leading-relaxed"
+                            className="border-l border-border pl-3 text-sm font-medium leading-relaxed"
                           >
                             {point}
                           </li>

@@ -7,61 +7,62 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #fff5e6;
-  --foreground: #0a0a0a;
-  --card: #fffef8;
-  --card-foreground: #0a0a0a;
-  --popover: #fffef8;
-  --popover-foreground: #0a0a0a;
-  --primary: #ff7a00;
-  --primary-foreground: #0a0a0a;
-  --secondary: #00d1ff;
-  --secondary-foreground: #0a0a0a;
-  --muted: #ffe9c7;
-  --muted-foreground: #3d3d3d;
-  --accent: #b6ff3b;
-  --accent-foreground: #0a0a0a;
+  --background: #eceef3;
+  --foreground: #1f1b1a;
+  --card: #eceef3;
+  --card-foreground: #1f1b1a;
+  --popover: #eceef3;
+  --popover-foreground: #1f1b1a;
+  --primary: #1f1b1a;
+  --primary-foreground: #eceef3;
+  --secondary: #dcebe3;
+  --secondary-foreground: #1f1b1a;
+  --muted: #dcebe3;
+  --muted-foreground: #5a5e6a;
+  --accent: #b5dcc8;
+  --accent-foreground: #1f1b1a;
   --destructive: #ff2e2e;
   --destructive-foreground: #fff;
-  --border: #000;
-  --input: #fff;
-  --ring: #000;
-  --chart-1: #ff7a00;
-  --chart-2: #00d1ff;
-  --chart-3: #b6ff3b;
-  --chart-4: #ff4fd8;
-  --chart-5: #7a5cff;
+  --border: #cfd3dd;
+  --input: #cfd3dd;
+  --ring: #2f7a58;
+  --chart-1: #1f1b1a;
+  --chart-2: #2f7a58;
+  --chart-3: #b5dcc8;
+  --chart-4: #c9b79a;
+  --chart-5: #c98f6b;
   --radius: 0;
 }
 
 .dark {
-  --background: #121212;
-  --foreground: #f8f8f8;
-  --card: #1d1d1d;
-  --card-foreground: #f8f8f8;
-  --popover: #1d1d1d;
-  --popover-foreground: #f8f8f8;
-  --primary: #ff9d00;
-  --primary-foreground: #121212;
-  --secondary: #22e2ff;
-  --secondary-foreground: #121212;
-  --muted: #2d2d2d;
-  --muted-foreground: #d1d1d1;
-  --accent: #c9ff33;
-  --accent-foreground: #121212;
+  --background: #1b1817;
+  --foreground: #eceef3;
+  --card: #1b1817;
+  --card-foreground: #eceef3;
+  --popover: #1b1817;
+  --popover-foreground: #eceef3;
+  --primary: #b5dcc8;
+  --primary-foreground: #1b1817;
+  --secondary: #252a27;
+  --secondary-foreground: #eceef3;
+  --muted: #252a27;
+  --muted-foreground: #9a9ca6;
+  --accent: #252a27;
+  --accent-foreground: #eceef3;
   --destructive: #ff4d4d;
-  --destructive-foreground: #121212;
-  --border: #f8f8f8;
-  --input: #252525;
-  --ring: #f8f8f8;
-  --chart-1: #ff9d00;
-  --chart-2: #22e2ff;
-  --chart-3: #c9ff33;
-  --chart-4: #ff5fd2;
-  --chart-5: #8a73ff;
+  --destructive-foreground: #1b1817;
+  --border: #34312f;
+  --input: #34312f;
+  --ring: #b5dcc8;
+  --chart-1: #b5dcc8;
+  --chart-2: #eceef3;
+  --chart-3: #c9b79a;
+  --chart-4: #c98f6b;
+  --chart-5: #9a9ca6;
 }
 
 @theme inline {
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -95,19 +96,7 @@
 
   body {
     @apply min-h-screen bg-background text-foreground;
-    font-family: var(--font-space-grotesk), sans-serif;
-    background-image:
-      radial-gradient(
-        circle at 10% 15%,
-        rgba(255, 122, 0, 0.16),
-        transparent 22%
-      ),
-      radial-gradient(
-        circle at 90% 20%,
-        rgba(0, 209, 255, 0.2),
-        transparent 28%
-      ),
-      linear-gradient(0deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04));
+    font-family: var(--font-inter), sans-serif;
   }
 
   html,
@@ -125,23 +114,24 @@
   html::-webkit-scrollbar-track,
   body::-webkit-scrollbar-track {
     background: var(--muted);
-    border-left: 2px solid #000;
+    border-left: 1px solid var(--border);
   }
 
   html::-webkit-scrollbar-thumb,
   body::-webkit-scrollbar-thumb {
     background: var(--primary);
-    border: 2px solid #000;
+    border: 1px solid var(--border);
   }
 
   html::-webkit-scrollbar-thumb:hover,
   body::-webkit-scrollbar-thumb:hover {
-    background: #ff9d00;
+    background: #2f7a58;
   }
 
   .font-display {
-    font-family: var(--font-bungee), cursive;
-    letter-spacing: 0.04em;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -179,7 +169,7 @@
   }
 
   .retro-link {
-    border: 4px solid #000;
+    border: 1px solid var(--border);
     background: var(--card);
     color: var(--card-foreground);
     padding: 0.25rem 0.75rem;
@@ -202,8 +192,9 @@
   }
 
   .font-pixel {
-    font-family: var(--font-press-start), monospace;
-    letter-spacing: 0.02em;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
   .retro-stripes {
@@ -218,9 +209,10 @@
     display: inline-flex;
     max-width: 100%;
     align-items: center;
-    border: 2px solid #000;
-    background: var(--primary);
-    color: var(--primary-foreground);
+    font-family: var(--font-jetbrains-mono), monospace;
+    border: 1px solid var(--border);
+    background: var(--muted);
+    color: var(--foreground);
     box-shadow: 3px 3px 0 0 #000;
     padding: 0.25rem 0.5rem;
     font-size: 0.75rem;
@@ -238,7 +230,7 @@
     width: 2.75rem;
     align-items: center;
     justify-content: center;
-    border: 3px solid #000;
+    border: 1px solid var(--border);
     background: var(--secondary);
     color: var(--secondary-foreground);
     box-shadow: 4px 4px 0 0 #000;
@@ -265,7 +257,7 @@
     right: 0.05rem;
     bottom: 0;
     height: 0.8rem;
-    border-bottom: 4px solid var(--primary);
+    border-bottom: 1px solid var(--border);
     border-radius: 999px;
     transform: rotate(-1.2deg);
     box-shadow: 2px 2px 0 0 #000;
@@ -304,16 +296,16 @@
 
   .retro-terminal-scrollbar::-webkit-scrollbar-track {
     background: #111;
-    border-left: 2px solid #000;
+    border-left: 1px solid var(--border);
   }
 
   .retro-terminal-scrollbar::-webkit-scrollbar-thumb {
     background: var(--primary);
-    border: 2px solid #000;
+    border: 1px solid var(--border);
   }
 
   .retro-terminal-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #ff9d00;
+    background: #2f7a58;
   }
 
   .retro-scrollbar {
@@ -328,16 +320,16 @@
 
   .retro-scrollbar::-webkit-scrollbar-track {
     background: var(--muted);
-    border-left: 2px solid #000;
+    border-left: 1px solid var(--border);
   }
 
   .retro-scrollbar::-webkit-scrollbar-thumb {
     background: var(--primary);
-    border: 2px solid #000;
+    border: 1px solid var(--border);
   }
 
   .retro-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #ff9d00;
+    background: #2f7a58;
   }
 
   .animate-dots::after {
@@ -367,4 +359,26 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Editorial design: no shadows anywhere (overrides retro/arbitrary shadow utilities). */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+}
+
+/* Exception for the floating bar: a very soft shadow (higher specificity than the global reset). */
+[data-soft-shadow] {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+}
+
+/* Dark mode: fully flat, even the floating bar. */
+.dark [data-soft-shadow] {
+  box-shadow: none !important;
+}
+
+/* Dark mode mint accent: text links on hover (links styled as buttons keep their own colors). */
+.dark a:not([class*="bg-"]):hover {
+  color: #b5dcc8;
 }

@@ -18,16 +18,16 @@ export function Terminal({
   return (
     <div
       className={cn(
-        "flex min-h-0 flex-col overflow-hidden border-4 border-black bg-[#141414] text-[#d9ffd0] shadow-retro-md",
+        "flex min-h-0 flex-col overflow-hidden border border-border bg-[#141414] text-[#d9ffd0] shadow-retro-md",
         className,
       )}
     >
-      <div className="flex items-center justify-between border-b-4 border-black bg-[#222] px-3 py-2 text-xs font-black uppercase text-white">
+      <div className="flex items-center justify-between border-b border-border bg-[#222] px-3 py-2 text-xs font-black uppercase text-white">
         <span className="font-pixel">terminal.exe</span>
         <div className="flex gap-1.5">
-          <span className="h-3 w-3 border border-black bg-[#ffd146]" />
-          <span className="h-3 w-3 border border-black bg-[#52d46b]" />
-          <span className="h-3 w-3 border border-black bg-[#ff6e6e]" />
+          <span className="h-3 w-3 border border-border bg-[#ffd146]" />
+          <span className="h-3 w-3 border border-border bg-[#52d46b]" />
+          <span className="h-3 w-3 border border-border bg-[#ff6e6e]" />
         </div>
       </div>
       <div

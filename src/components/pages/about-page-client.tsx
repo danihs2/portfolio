@@ -63,13 +63,16 @@ export function AboutPageClient({ timelineItems }: AboutPageClientProps) {
 
   return (
     <div ref={aboutRef} className="space-y-8 pb-16">
+      <Link href="/" className="font-mono text-sm hover:underline">
+        ← Index
+      </Link>
       <section
-        className="border-4 border-black bg-card p-6 shadow-retro-lg md:p-8"
+        className="border border-border bg-card p-6 shadow-retro-lg md:p-8"
         data-about-reveal
       >
         <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr]">
-          <div className="mx-auto w-full max-w-xs border-4 border-black bg-primary p-3 shadow-retro-md">
-            <div className="border-4 border-black bg-card p-0">
+          <div className="mx-auto w-full max-w-xs border border-border bg-primary p-3 shadow-retro-md">
+            <div className="border border-border bg-card p-0">
               <Image
                 src="/myprofile.jpg"
                 alt="Daniel Hachac Salas"
@@ -134,14 +137,14 @@ export function AboutPageClient({ timelineItems }: AboutPageClientProps) {
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button
                 asChild
-                className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+                className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
               >
-                <Link href="/project">Explore Projects</Link>
+                <Link href="/">Explore Projects</Link>
               </Button>
               <Button
                 asChild
                 variant="secondary"
-                className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+                className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
               >
                 <Link href="/contact">Start a Conversation</Link>
               </Button>
@@ -158,7 +161,7 @@ export function AboutPageClient({ timelineItems }: AboutPageClientProps) {
           {strengths.map((item) => (
             <Card
               key={item.title}
-              className="border-4 border-black bg-secondary shadow-retro-md"
+              className="border border-border bg-secondary shadow-retro-md"
             >
               <Card.Header>
                 <Card.Title className="font-display text-2xl uppercase text-secondary-foreground">
@@ -183,7 +186,7 @@ export function AboutPageClient({ timelineItems }: AboutPageClientProps) {
           {stackAreas.map((point) => (
             <Card
               key={point}
-              className="border-4 border-black bg-card shadow-retro-md"
+              className="border border-border bg-card shadow-retro-md"
             >
               <Card.Content>
                 <p className="font-medium leading-relaxed">{point}</p>
@@ -194,7 +197,7 @@ export function AboutPageClient({ timelineItems }: AboutPageClientProps) {
       </section>
 
       <section
-        className="border-4 border-black bg-primary p-6 shadow-retro-lg md:p-8"
+        className="border border-border bg-primary p-6 shadow-retro-lg md:p-8"
         data-about-reveal
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -204,7 +207,7 @@ export function AboutPageClient({ timelineItems }: AboutPageClientProps) {
           <Button
             asChild
             variant="secondary"
-            className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+            className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
           >
             <Link
               href="/CV_Daniel_Hachac_Salas_Harvard_EN.md"

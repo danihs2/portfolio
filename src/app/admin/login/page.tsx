@@ -29,7 +29,7 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-xl items-center">
-      <Card className="w-full border-4 border-black bg-card shadow-retro-lg">
+      <Card className="w-full border border-border bg-card shadow-retro-lg">
         <Card.Header>
           <Card.Title className="font-display text-3xl uppercase">
             Admin Login
@@ -41,19 +41,19 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
         </Card.Header>
         <Card.Content className="space-y-4">
           {showDatabaseError || !isDatabaseConfigured ? (
-            <div className="border-4 border-black bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
+            <div className="border border-border bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
               The admin panel requires DATABASE_URL to be available at runtime.
             </div>
           ) : null}
 
           {showError ? (
-            <div className="border-4 border-black bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
+            <div className="border border-border bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
               Invalid email or password.
             </div>
           ) : null}
 
           {showResetSuccess ? (
-            <div className="border-4 border-black bg-green-300 px-4 py-3 text-sm font-black uppercase text-black shadow-retro-sm">
+            <div className="border border-border bg-green-300 px-4 py-3 text-sm font-black uppercase text-black shadow-retro-sm">
               Password updated. You can now sign in.
             </div>
           ) : null}
@@ -68,7 +68,7 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
                 autoComplete="email"
                 pattern="^[^@ ]+@[^@ ]+[.][^@ ]+$"
                 title="Enter your full email address, including the domain."
-                className="h-11 w-full border-4 border-black bg-background px-3 font-medium shadow-retro-sm"
+                className="h-11 w-full border border-border bg-background px-3 font-medium shadow-retro-sm"
                 required
               />
             </label>
@@ -79,14 +79,14 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
                 type="password"
                 name="password"
                 autoComplete="current-password"
-                className="h-11 w-full border-4 border-black bg-background px-3 font-medium shadow-retro-sm"
+                className="h-11 w-full border border-border bg-background px-3 font-medium shadow-retro-sm"
                 required
               />
             </label>
 
             <Button
               type="submit"
-              className="w-full border-4 border-black shadow-retro-sm uppercase"
+              className="w-full border border-border shadow-retro-sm uppercase"
               disabled={!isDatabaseConfigured}
             >
               Sign In

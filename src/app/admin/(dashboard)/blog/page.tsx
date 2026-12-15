@@ -29,7 +29,7 @@ export default async function AdminBlogPage() {
         </h1>
         <Button
           asChild
-          className="border-4 border-black shadow-retro-sm uppercase"
+          className="border border-border shadow-retro-sm uppercase"
         >
           <Link href="/admin/blog/new">New Post</Link>
         </Button>
@@ -39,7 +39,7 @@ export default async function AdminBlogPage() {
         {posts.map((post) => (
           <Card
             key={post.id}
-            className="border-4 border-black bg-card shadow-retro-md"
+            className="border border-border bg-card shadow-retro-md"
           >
             <Card.Content className="space-y-3">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
@@ -74,7 +74,7 @@ export default async function AdminBlogPage() {
                     <Button
                       asChild
                       variant="secondary"
-                      className="border-4 border-black shadow-retro-sm uppercase"
+                      className="border border-border shadow-retro-sm uppercase"
                     >
                       <Link
                         href={`/blog/${post.slug}`}
@@ -88,7 +88,7 @@ export default async function AdminBlogPage() {
                   <Button
                     asChild
                     variant="secondary"
-                    className="border-4 border-black shadow-retro-sm uppercase"
+                    className="border border-border shadow-retro-sm uppercase"
                   >
                     <Link href={`/admin/blog/${post.id}`}>Edit</Link>
                   </Button>
@@ -96,7 +96,7 @@ export default async function AdminBlogPage() {
                     <input type="hidden" name="id" value={post.id} />
                     <Button
                       type="submit"
-                      className="w-full border-4 border-black shadow-retro-sm uppercase sm:w-auto"
+                      className="w-full border border-border shadow-retro-sm uppercase sm:w-auto"
                     >
                       Delete
                     </Button>

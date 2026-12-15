@@ -1,152 +1,71 @@
-"use client";
-
-import { animate } from "animejs";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { Github, Linkedin, Mail } from "@/components/retroui/icons";
 import {
   CURRENT_PORTFOLIO_VERSION,
   PORTFOLIO_REPO_URL,
 } from "@/lib/portfolio-version";
-import { contactMailtoUrl, githubUrl, linkedinUrl } from "@/lib/site-config";
+import {
+  contactEmail,
+  contactMailtoUrl,
+  githubUrl,
+  linkedinUrl,
+} from "@/lib/site-config";
+
+const nav = [
+  { href: "/", label: "Index" },
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+];
+
+const policies = [
+  { href: "/privacy-policy", label: "Privacy" },
+  { href: "/refund-policy", label: "Refund" },
+  { href: "/terms-of-service", label: "Terms" },
+  { href: "/delivery-policy", label: "Delivery" },
+  { href: "/sitemap.xml", label: "Sitemap" },
+];
+
+const link = "text-foreground underline-offset-4 hover:underline";
 
 export function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
-  const currentYear = new Date().getFullYear();
-
-  useEffect(() => {
-    const root = footerRef.current;
-    if (!root) {
-      return;
-    }
-
-    const socialTargets = root.querySelectorAll("[data-footer-social]");
-    const policyTargets = root.querySelectorAll("[data-footer-policy]");
-    const versionTargets = root.querySelectorAll("[data-footer-version]");
-
-    animate(socialTargets, {
-      opacity: [0, 1],
-      translateY: [10, 0],
-      delay: 45,
-      duration: 280,
-      ease: "outQuad",
-    });
-
-    animate(policyTargets, {
-      opacity: [0, 1],
-      translateY: [10, 0],
-      delay: 160,
-      duration: 280,
-      ease: "outQuad",
-    });
-
-    animate(versionTargets, {
-      opacity: [0, 1],
-      translateY: [10, 0],
-      delay: 220,
-      duration: 280,
-      ease: "outQuad",
-    });
-  }, []);
-
   return (
-    <footer
-      ref={footerRef}
-      className="mt-20 border-t-4 border-black bg-secondary"
-    >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 text-secondary-foreground lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex w-full flex-col items-center gap-3 text-center lg:w-auto lg:items-start lg:text-left">
-          <div data-footer-version>
-            <Link
-              href={`${PORTFOLIO_REPO_URL}/releases/latest`}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center justify-center border-4 border-black bg-primary px-3 py-1.5 text-xs font-black uppercase text-primary-foreground shadow-retro-sm transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
-            >
-              Portfolio v{CURRENT_PORTFOLIO_VERSION}
-            </Link>
-          </div>
-
-          <p
-            className="inline-flex border-4 border-black bg-[#111827] px-3 py-2 text-xs font-black uppercase text-white shadow-retro-sm sm:text-sm"
-            data-footer-policy
-          >
-            Copyright {currentYear} Daniel Hachac Salas
-          </p>
-        </div>
-
-        <div className="flex w-full flex-col items-center gap-3 lg:w-auto lg:items-end">
-          <div className="grid grid-cols-3 gap-2">
-            <Link
-              href={githubUrl}
-              className="retro-social-icon"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub"
-              data-footer-social
-            >
-              <Github className="h-4 w-4" />
-            </Link>
-            <Link
-              href={linkedinUrl}
-              className="retro-social-icon"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="LinkedIn"
-              data-footer-social
-            >
-              <Linkedin className="h-4 w-4" />
-            </Link>
-            <Link
-              href={contactMailtoUrl}
-              className="retro-social-icon"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="Email"
-              data-footer-social
-            >
-              <Mail className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-end">
-            <Link href="/robots.txt" className="retro-link" data-footer-policy>
-              Robots
-            </Link>
-            <Link href="/sitemap.xml" className="retro-link" data-footer-policy>
-              Sitemap
-            </Link>
-            <Link
-              href="/privacy-policy"
-              className="retro-link"
-              data-footer-policy
-            >
-              Privacy
-            </Link>
-            <Link
-              href="/refund-policy"
-              className="retro-link"
-              data-footer-policy
-            >
-              Refund
-            </Link>
-            <Link
-              href="/terms-of-service"
-              className="retro-link"
-              data-footer-policy
-            >
-              Terms
-            </Link>
-            <Link
-              href="/delivery-policy"
-              className="retro-link"
-              data-footer-policy
-            >
-              Delivery
-            </Link>
-          </div>
-        </div>
+    <footer className="mx-auto w-full max-w-4xl border-t border-border px-6 py-10 font-mono text-xs text-muted-foreground">
+      <p className="mb-4 flex flex-wrap gap-x-5 gap-y-2">
+        <a href={contactMailtoUrl} className="text-sm text-foreground underline underline-offset-4">
+          {contactEmail}
+        </a>
+        <a href={githubUrl} target="_blank" rel="noreferrer noopener" className={link}>
+          GitHub
+        </a>
+        <a href={linkedinUrl} target="_blank" rel="noreferrer noopener" className={link}>
+          LinkedIn
+        </a>
+      </p>
+      <nav aria-label="Primary" className="flex flex-wrap gap-x-5 gap-y-2">
+        {nav.map((item) => (
+          <Link key={item.href} href={item.href} className={link}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        {policies.map((item) => (
+          <Link key={item.href} href={item.href} className="hover:underline">
+            {item.label}
+          </Link>
+        ))}
       </div>
+      <p className="mt-6">
+        © {new Date().getFullYear()} Daniel Hachac Salas ·{" "}
+        <Link
+          href={`${PORTFOLIO_REPO_URL}/releases/latest`}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="hover:underline"
+        >
+          v{CURRENT_PORTFOLIO_VERSION}
+        </Link>
+      </p>
     </footer>
   );
 }

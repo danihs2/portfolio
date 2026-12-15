@@ -75,7 +75,7 @@ export function ProjectsGrid({ compact = false, limit = 3 }: ProjectsGridProps) 
                 setQuery(event.target.value);
               }}
               placeholder="Search project titles, stack, or delivery context..."
-              className="w-full border-4 border-black bg-card py-3 pl-11 font-bold shadow-retro"
+              className="w-full border border-border bg-card py-3 pl-11 font-bold shadow-retro"
             />
           </div>
 
@@ -89,7 +89,7 @@ export function ProjectsGrid({ compact = false, limit = 3 }: ProjectsGridProps) 
                     setCurrentPage(1);
                     setSelectedCategory(category);
                   }}
-                  className="border-4 border-black shadow-retro-sm uppercase"
+                  className="border border-border shadow-retro-sm uppercase"
                 >
                   {category}
                 </Button>
@@ -102,7 +102,7 @@ export function ProjectsGrid({ compact = false, limit = 3 }: ProjectsGridProps) 
                 setCurrentPage(1);
                 setSortBy(event.target.value as "featured" | "name-asc");
               }}
-              className="h-11 w-full border-4 border-black bg-card px-3 font-black uppercase shadow-retro"
+              className="h-11 w-full border border-border bg-card px-3 font-black uppercase shadow-retro"
               aria-label="Sort projects"
             >
               <option value="featured">Featured Order</option>
@@ -133,7 +133,7 @@ export function ProjectsGrid({ compact = false, limit = 3 }: ProjectsGridProps) 
       </AnimatePresence>
 
       {visible.length === 0 ? (
-        <div className="border-4 border-black bg-muted p-6 text-center font-black uppercase shadow-retro">
+        <div className="border border-border bg-muted p-6 text-center font-black uppercase shadow-retro">
           No projects found for this search and category filter.
         </div>
       ) : null}
@@ -147,7 +147,7 @@ export function ProjectsGrid({ compact = false, limit = 3 }: ProjectsGridProps) 
               <Button
                 key={page}
                 variant={currentPage === page ? "default" : "secondary"}
-                className="border-4 border-black shadow-retro-sm"
+                className="border border-border shadow-retro-sm"
                 onClick={() => setCurrentPage(page)}
               >
                 {page}
@@ -168,7 +168,7 @@ function ProjectCard({
   compact: boolean;
 }) {
   return (
-    <Card className="flex h-full w-full flex-col border-4 border-black shadow-retro-md hover:translate-x-1 hover:translate-y-1 hover:shadow-none">
+    <Card className="flex h-full w-full flex-col border border-border shadow-retro-md hover:translate-x-1 hover:translate-y-1 hover:shadow-none">
       <Card.Header className={compact ? "min-h-0 flex-1" : "min-h-52 flex-1"}>
         <div className="mb-2 flex items-center justify-between gap-3">
           <span className="retro-badge text-[10px] sm:text-xs">
@@ -207,7 +207,7 @@ function ProjectCard({
             {project.outcomes.map((outcome) => (
               <li
                 key={outcome}
-                className="border-l-4 border-black pl-3 text-sm font-medium leading-relaxed"
+                className="border-l border-border pl-3 text-sm font-medium leading-relaxed"
               >
                 {outcome}
               </li>
@@ -217,14 +217,14 @@ function ProjectCard({
         {project.liveUrl ? (
           <Button
             asChild
-            className="w-full justify-center border-4 border-black shadow-retro-sm uppercase"
+            className="w-full justify-center border border-border shadow-retro-sm uppercase"
           >
             <Link href={project.liveUrl} target="_blank" rel="noreferrer noopener">
               Visit Project
             </Link>
           </Button>
         ) : (
-          <div className="border-2 border-black bg-muted px-3 py-2 text-center text-xs font-black uppercase">
+          <div className="border border-border bg-muted px-3 py-2 text-center text-xs font-black uppercase">
             Private or internal delivery
           </div>
         )}

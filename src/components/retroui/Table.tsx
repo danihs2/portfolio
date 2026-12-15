@@ -10,7 +10,7 @@ const Table = React.forwardRef<
     <table
       ref={ref}
       className={cn(
-        "w-full caption-bottom text-sm border-2 shadow-lg",
+        "w-full caption-bottom text-sm border shadow-lg",
         className,
       )}
       {...props}

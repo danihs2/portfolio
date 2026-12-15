@@ -103,38 +103,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   return (
-    <article className="space-y-6 pb-16">
+    <article className="space-y-10 pb-16">
       <script type="application/ld+json">
         {serializeJsonLd(articleJsonLd)}
       </script>
 
-      <section className="border-4 border-black bg-card p-4 shadow-retro-lg sm:p-6 md:p-8">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="retro-badge text-[10px] sm:text-xs">Published</span>
-          <span className="text-xs font-black uppercase text-muted-foreground">
-            {formatDate(post.publishedAt)}
-          </span>
-        </div>
-        <h1 className="mt-4 font-pixel text-3xl uppercase sm:text-4xl md:text-5xl">
-          {post.title}
-        </h1>
-        <p className="mt-4 max-w-3xl text-sm font-medium leading-relaxed sm:text-base">
+      <header className="space-y-3">
+        <time className="font-mono text-xs text-muted-foreground">
+          {formatDate(post.publishedAt)}
+        </time>
+        <h1 className="text-3xl font-semibold tracking-tight">{post.title}</h1>
+        <p className="text-lg leading-relaxed text-muted-foreground">
           {post.excerpt}
         </p>
         {post.tags.length > 0 ? (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <span key={tag} className="retro-badge text-[10px] sm:text-xs">
-                {tag}
-              </span>
-            ))}
-          </div>
+          <p className="font-mono text-xs text-muted-foreground">
+            {post.tags.join(" · ")}
+          </p>
         ) : null}
-      </section>
+      </header>
 
-      <section className="border-4 border-black bg-card p-4 shadow-retro-lg sm:p-6 md:p-8">
-        <MarkdownContent content={post.content} />
-      </section>
+      <MarkdownContent content={post.content} />
     </article>
   );
 }

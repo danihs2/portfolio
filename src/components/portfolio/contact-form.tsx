@@ -213,7 +213,7 @@ export function ContactForm() {
             <Input
               id="contact-name"
               {...register("name")}
-              className="border-4 border-black bg-card py-3 shadow-retro"
+              className="border border-border bg-card py-3 shadow-retro"
             />
             {errors.name ? (
               <p className="text-sm font-bold text-destructive">
@@ -230,7 +230,7 @@ export function ContactForm() {
               id="contact-email"
               {...register("email")}
               type="email"
-              className="border-4 border-black bg-card py-3 shadow-retro"
+              className="border border-border bg-card py-3 shadow-retro"
             />
             {errors.email ? (
               <p className="text-sm font-bold text-destructive">
@@ -249,7 +249,7 @@ export function ContactForm() {
               id="contact-country"
               {...register("country")}
               placeholder="Your country"
-              className="border-4 border-black bg-card py-3 shadow-retro"
+              className="border border-border bg-card py-3 shadow-retro"
             />
             {errors.country ? (
               <p className="text-sm font-bold text-destructive">
@@ -266,7 +266,7 @@ export function ContactForm() {
               id="contact-phone"
               {...register("phone")}
               placeholder="+1 555 123 4567"
-              className="border-4 border-black bg-card py-3 shadow-retro"
+              className="border border-border bg-card py-3 shadow-retro"
             />
             {errors.phone ? (
               <p className="text-sm font-bold text-destructive">
@@ -284,7 +284,7 @@ export function ContactForm() {
             id="contact-business-inquiry"
             {...register("businessInquiry")}
             placeholder="MVP build, automation setup, product redesign..."
-            className="border-4 border-black bg-card py-3 shadow-retro"
+            className="border border-border bg-card py-3 shadow-retro"
           />
           {errors.businessInquiry ? (
             <p className="text-sm font-bold text-destructive">
@@ -302,7 +302,7 @@ export function ContactForm() {
             {...register("projectDetails")}
             rows={6}
             placeholder="Share scope, core requirements, timeline expectations, and success criteria."
-            className="border-4 border-black bg-card py-3 shadow-retro"
+            className="border border-border bg-card py-3 shadow-retro"
           />
           {errors.projectDetails ? (
             <p className="text-sm font-bold text-destructive">
@@ -321,7 +321,7 @@ export function ContactForm() {
               id="contact-expected-start-date"
               type="date"
               {...register("expectedStartDate")}
-              className="border-4 border-black bg-card py-3 shadow-retro"
+              className="border border-border bg-card py-3 shadow-retro"
             />
           </label>
 
@@ -333,7 +333,7 @@ export function ContactForm() {
               id="contact-expected-end-date"
               type="date"
               {...register("expectedEndDate")}
-              className="border-4 border-black bg-card py-3 shadow-retro"
+              className="border border-border bg-card py-3 shadow-retro"
             />
             {errors.expectedEndDate ? (
               <p className="text-sm font-bold text-destructive">
@@ -344,12 +344,12 @@ export function ContactForm() {
         </div>
 
         {isCooldownActive ? (
-          <p className="border-4 border-black bg-muted px-3 py-2 text-xs font-black uppercase shadow-retro-sm sm:text-sm">
+          <p className="border border-border bg-muted px-3 py-2 text-xs font-black uppercase shadow-retro-sm sm:text-sm">
             Cooldown active for this email: {cooldownMinutes}:{cooldownSeconds}
           </p>
         ) : null}
 
-        <p className="border-4 border-primary bg-primary/10 px-3 py-2 text-xs font-bold uppercase sm:text-sm">
+        <p className="border border-primary bg-primary/10 px-3 py-2 text-xs font-bold uppercase sm:text-sm">
           Submit a complete inquiry and I will respond with the clearest next
           step for your project.
         </p>
@@ -362,7 +362,7 @@ export function ContactForm() {
               type="submit"
               size="lg"
               disabled={isSubmitting || mutation.isPending || isCooldownActive}
-              className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+              className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
             >
               {mutation.isPending || isSubmitting
                 ? "Sending..."
@@ -381,7 +381,7 @@ export function ContactForm() {
         >
           <div
             ref={popupPanelRef}
-            className="w-full max-w-md border-4 border-black bg-card p-4 shadow-retro-lg sm:p-5"
+            className="w-full max-w-md border border-border bg-card p-4 shadow-retro-lg sm:p-5"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-2">
@@ -415,7 +415,7 @@ export function ContactForm() {
               <Button
                 type="button"
                 onClick={closePopup}
-                className="border-4 border-black uppercase shadow-retro-sm"
+                className="border border-border uppercase shadow-retro-sm"
               >
                 Close
               </Button>

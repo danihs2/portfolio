@@ -26,7 +26,7 @@ export function InitialLoader() {
 
   return (
     <div className="fixed inset-0 z-70 flex items-center justify-center bg-background/95 px-4">
-      <div className="w-full max-w-lg border-4 border-black bg-card p-4 shadow-retro-lg sm:p-6">
+      <div className="w-full max-w-lg border border-border bg-card p-4 shadow-retro-lg sm:p-6">
         <p className="font-pixel text-2xl uppercase text-foreground sm:text-3xl">
           Daniel Salas
         </p>
@@ -34,10 +34,10 @@ export function InitialLoader() {
           Loading Workspace
           <span className="animate-dots" />
         </p>
-        <div className="mt-5 h-7 border-4 border-black bg-muted p-1 sm:h-8">
+        <div className="mt-5 h-7 border border-border bg-muted p-1 sm:h-8">
           <div
             ref={barRef}
-            className="h-full w-0 border-2 border-black bg-primary shadow-retro-sm"
+            className="h-full w-0 border border-border bg-primary shadow-retro-sm"
           />
         </div>
       </div>

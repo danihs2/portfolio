@@ -224,7 +224,7 @@ export function RetroTerminalSection() {
       </h2>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card className="border-4 border-black bg-card shadow-retro-md">
+        <Card className="border border-border bg-card shadow-retro-md">
           <Card.Header>
             <Card.Title className="font-display text-2xl uppercase">
               Cloud Deployment Ownership
@@ -272,7 +272,7 @@ export function RetroTerminalSection() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <Card
-          className="flex h-full flex-col border-4 border-black bg-card shadow-retro-md"
+          className="flex h-full flex-col border border-border bg-card shadow-retro-md"
           data-support-card
         >
           <Card.Header>
@@ -288,7 +288,7 @@ export function RetroTerminalSection() {
           </Card.Content>
         </Card>
         <Card
-          className="flex h-full flex-col border-4 border-black bg-card shadow-retro-md"
+          className="flex h-full flex-col border border-border bg-card shadow-retro-md"
           data-support-card
         >
           <Card.Header>
@@ -304,7 +304,7 @@ export function RetroTerminalSection() {
           </Card.Content>
         </Card>
         <Card
-          className="flex h-full flex-col border-4 border-black bg-card shadow-retro-md sm:col-span-2 xl:col-span-1"
+          className="flex h-full flex-col border border-border bg-card shadow-retro-md sm:col-span-2 xl:col-span-1"
           data-support-card
         >
           <Card.Header>

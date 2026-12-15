@@ -35,7 +35,7 @@ export function HeroFloatingBadges() {
             repeat: Number.POSITIVE_INFINITY,
             ease: "easeInOut",
           }}
-          className={`absolute z-20 border-4 border-black px-3 py-1 text-xs font-black uppercase shadow-retro ${badge.className}`}
+          className={`absolute z-20 border border-border px-3 py-1 text-xs font-black uppercase shadow-retro ${badge.className}`}
         >
           {badge.text}
         </motion.div>

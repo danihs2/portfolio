@@ -16,7 +16,7 @@ export default async function VerifyResetCodePage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-xl items-center">
-      <Card className="w-full border-4 border-black bg-card shadow-retro-lg">
+      <Card className="w-full border border-border bg-card shadow-retro-lg">
         <Card.Header>
           <Card.Title className="font-display text-3xl uppercase">
             Enter your code
@@ -28,12 +28,12 @@ export default async function VerifyResetCodePage({
         </Card.Header>
         <Card.Content className="space-y-4">
           {sent ? (
-            <div className="border-4 border-black bg-green-300 px-4 py-3 text-sm font-black uppercase text-black shadow-retro-sm">
+            <div className="border border-border bg-green-300 px-4 py-3 text-sm font-black uppercase text-black shadow-retro-sm">
               If that email belongs to an account, the code is on its way.
             </div>
           ) : null}
           {error ? (
-            <div className="border-4 border-black bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
+            <div className="border border-border bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
               The code is invalid, expired, or has too many failed attempts.
             </div>
           ) : null}
@@ -52,14 +52,14 @@ export default async function VerifyResetCodePage({
                 pattern="[0-9]{6}"
                 minLength={6}
                 maxLength={6}
-                className="h-12 w-full border-4 border-black bg-background px-3 text-center font-mono text-2xl font-black tracking-[0.4em] shadow-retro-sm"
+                className="h-12 w-full border border-border bg-background px-3 text-center font-mono text-2xl font-black tracking-[0.4em] shadow-retro-sm"
                 required
               />
             </label>
 
             <Button
               type="submit"
-              className="w-full border-4 border-black uppercase shadow-retro-sm"
+              className="w-full border border-border uppercase shadow-retro-sm"
             >
               Verify code
             </Button>

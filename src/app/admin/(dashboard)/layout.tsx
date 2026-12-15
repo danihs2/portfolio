@@ -15,7 +15,7 @@ export default async function AdminDashboardLayout({
   if (!hasDatabaseUrl()) {
     return (
       <div className="space-y-6 pb-16">
-        <Card className="border-4 border-black bg-card shadow-retro-lg">
+        <Card className="border border-border bg-card shadow-retro-lg">
           <Card.Content className="space-y-3">
             <p className="font-display text-3xl uppercase">Admin Console</p>
             <p className="font-medium leading-relaxed">
@@ -32,7 +32,7 @@ export default async function AdminDashboardLayout({
 
   return (
     <div className="space-y-6 pb-16">
-      <Card className="border-4 border-black bg-card shadow-retro-lg">
+      <Card className="border border-border bg-card shadow-retro-lg">
         <Card.Content className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
             <p className="font-display text-3xl uppercase">Admin Console</p>
@@ -45,28 +45,28 @@ export default async function AdminDashboardLayout({
             <Button
               asChild
               variant="secondary"
-              className="border-4 border-black shadow-retro-sm uppercase"
+              className="border border-border shadow-retro-sm uppercase"
             >
               <Link href="/admin">Overview</Link>
             </Button>
             <Button
               asChild
               variant="secondary"
-              className="border-4 border-black shadow-retro-sm uppercase"
+              className="border border-border shadow-retro-sm uppercase"
             >
               <Link href="/admin/blog">Blog</Link>
             </Button>
             <Button
               asChild
               variant="secondary"
-              className="border-4 border-black shadow-retro-sm uppercase"
+              className="border border-border shadow-retro-sm uppercase"
             >
               <Link href="/admin/contacts">Contacts</Link>
             </Button>
             <form action={logoutAdminAction}>
               <Button
                 type="submit"
-                className="w-full border-4 border-black shadow-retro-sm uppercase sm:w-auto"
+                className="w-full border border-border shadow-retro-sm uppercase sm:w-auto"
               >
                 Sign Out
               </Button>

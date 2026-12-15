@@ -15,7 +15,7 @@ export default async function ResetPasswordPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-xl items-center">
-      <Card className="w-full border-4 border-black bg-card shadow-retro-lg">
+      <Card className="w-full border border-border bg-card shadow-retro-lg">
         <Card.Header>
           <Card.Title className="font-display text-3xl uppercase">
             Choose a new password
@@ -26,7 +26,7 @@ export default async function ResetPasswordPage({
         </Card.Header>
         <Card.Content className="space-y-4">
           {error ? (
-            <div className="border-4 border-black bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
+            <div className="border border-border bg-destructive px-4 py-3 text-sm font-black uppercase text-destructive-foreground shadow-retro-sm">
               Passwords must match and contain at least 8 characters.
             </div>
           ) : null}
@@ -39,7 +39,7 @@ export default async function ResetPasswordPage({
                 name="password"
                 minLength={8}
                 autoComplete="new-password"
-                className="h-11 w-full border-4 border-black bg-background px-3 font-medium shadow-retro-sm"
+                className="h-11 w-full border border-border bg-background px-3 font-medium shadow-retro-sm"
                 required
               />
             </label>
@@ -53,14 +53,14 @@ export default async function ResetPasswordPage({
                 name="confirmPassword"
                 minLength={8}
                 autoComplete="new-password"
-                className="h-11 w-full border-4 border-black bg-background px-3 font-medium shadow-retro-sm"
+                className="h-11 w-full border border-border bg-background px-3 font-medium shadow-retro-sm"
                 required
               />
             </label>
 
             <Button
               type="submit"
-              className="w-full border-4 border-black uppercase shadow-retro-sm"
+              className="w-full border border-border uppercase shadow-retro-sm"
             >
               Update password
             </Button>

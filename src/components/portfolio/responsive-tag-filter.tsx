@@ -93,7 +93,7 @@ export function ResponsiveTagFilter({
             data-tag-chip
             variant={selectedTag === visibleTags[0] ? "default" : "secondary"}
             onClick={() => onSelect(visibleTags[0])}
-            className="max-w-full border-4 border-black px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
+            className="max-w-full border border-border px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
           >
             {visibleTags[0]}
           </Button>
@@ -104,7 +104,7 @@ export function ResponsiveTagFilter({
             data-tag-chip
             variant="secondary"
             onClick={() => setExpanded((value) => !value)}
-            className="max-w-full border-4 border-black px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
+            className="max-w-full border border-border px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
           >
             {expanded ? "Show Less" : `Show More (${hiddenTagCount})`}
           </Button>
@@ -116,7 +116,7 @@ export function ResponsiveTagFilter({
             data-tag-chip
             variant={selectedTag === tag ? "default" : "secondary"}
             onClick={() => onSelect(tag)}
-            className="max-w-full border-4 border-black px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
+            className="max-w-full border border-border px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
           >
             {tag}
           </Button>
@@ -127,7 +127,7 @@ export function ResponsiveTagFilter({
             data-tag-chip
             variant="default"
             onClick={() => onSelect("All")}
-            className="max-w-full border-4 border-black px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
+            className="max-w-full border border-border px-2 py-1 text-[10px] shadow-retro-sm uppercase sm:text-xs"
           >
             All
           </Button>

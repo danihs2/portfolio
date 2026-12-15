@@ -18,7 +18,7 @@ export function StatsMarquee() {
   }
 
   return (
-    <div className="relative overflow-hidden border-y-4 border-black bg-primary py-3 text-primary-foreground">
+    <div className="relative overflow-hidden border-y border-border bg-sky-300 py-3 text-black">
       <motion.div
         className="flex w-max font-black uppercase tracking-wide"
         animate={{ x: ["0%", "-50%"] }}

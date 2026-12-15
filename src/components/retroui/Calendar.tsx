@@ -59,12 +59,12 @@ function Calendar({
         ),
         button_previous: cn(
           buttonVariants({ variant: buttonVariant }),
-          "size-8 p-2 border-2 rounded select-none",
+          "size-8 p-2 border rounded select-none",
           defaultClassNames.button_previous,
         ),
         button_next: cn(
           buttonVariants({ variant: buttonVariant }),
-          "size-8 p-2 border-2 rounded select-none",
+          "size-8 p-2 border rounded select-none",
           defaultClassNames.button_next,
         ),
         month_caption: cn(

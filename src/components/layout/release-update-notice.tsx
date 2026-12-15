@@ -134,11 +134,11 @@ export function ReleaseUpdateNotice() {
     <div className="pointer-events-none fixed inset-x-0 bottom-3 z-120 px-4 sm:bottom-5">
       <div
         ref={panelRef}
-        className="pointer-events-auto mx-auto w-full max-w-xl border-4 border-black bg-card p-4 shadow-retro-lg"
+        className="pointer-events-auto mx-auto w-full max-w-xl border border-border bg-card p-4 shadow-retro-lg"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <span className="inline-flex h-8 w-8 items-center justify-center border-2 border-black bg-primary text-primary-foreground shadow-retro-sm">
+            <span className="inline-flex h-8 w-8 items-center justify-center border border-border bg-primary text-primary-foreground shadow-retro-sm">
               <Rocket className="h-4 w-4" />
             </span>
             <div>
@@ -166,7 +166,7 @@ export function ReleaseUpdateNotice() {
           <button
             type="button"
             onClick={handleDismiss}
-            className="inline-flex items-center justify-center border-4 border-black bg-muted px-4 py-2 text-sm font-black uppercase shadow-retro-sm transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+            className="inline-flex items-center justify-center border border-border bg-muted px-4 py-2 text-sm font-black uppercase shadow-retro-sm transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
           >
             Got It (1 Day)
           </button>
@@ -176,7 +176,7 @@ export function ReleaseUpdateNotice() {
             }`}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center justify-center border-4 border-black bg-primary px-4 py-2 text-sm font-black uppercase text-primary-foreground shadow-retro-sm transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+            className="inline-flex items-center justify-center border border-border bg-primary px-4 py-2 text-sm font-black uppercase text-primary-foreground shadow-retro-sm transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
           >
             Upgrade Now
           </Link>

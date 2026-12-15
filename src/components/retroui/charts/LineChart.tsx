@@ -178,7 +178,7 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
             })}
           </RechartsLineChart>
         ) : (
-          <div className="h-full w-full border-2 border-black/20 bg-muted/30" />
+          <div className="h-full w-full border border-black/20 bg-muted/30" />
         )}
       </div>
     );

@@ -109,7 +109,7 @@ export function MorphScrollShowcase() {
       <h2 className="font-display text-3xl uppercase sm:text-4xl">
         Execution Engine
       </h2>
-      <Card className="border-4 border-black bg-card shadow-retro-md">
+      <Card className="border border-border bg-card shadow-retro-md">
         <Card.Content className="space-y-4">
           <p className="font-display text-2xl uppercase sm:text-3xl">
             We Build to

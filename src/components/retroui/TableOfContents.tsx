@@ -75,10 +75,10 @@ function renderTOCItems(items: TOCItem[], level = 0, activeId: string | null) {
           <li key={item.url}>
             <Link
               href={item.url}
-              className={`text-sm max-w-full truncate transition-colors block py-1 border-l-2 pl-2 ${
+              className={`text-sm max-w-full truncate transition-colors block py-1 border-l pl-2 ${
                 isActive
-                  ? "text-black border-black bg-accent"
-                  : "border-transparent hover:border-black hover:text-black"
+                  ? "text-black border-border bg-accent"
+                  : "border-transparent hover:border-border hover:text-black"
               }`}
             >
               {item.title}
@@ -145,7 +145,7 @@ export function TableOfContents({
   return (
     <div
       className={cn(
-        "border-2 shadow-md p-4 rounded w-52 h-60 overflow-y-auto sidebar-scroll",
+        "border shadow-md p-4 rounded w-52 h-60 overflow-y-auto sidebar-scroll",
         className,
       )}
     >

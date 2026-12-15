@@ -18,13 +18,13 @@ export default function GlobalError({
 
   return (
     <div className="space-y-6 pb-16">
-      <section className="relative overflow-hidden border-4 border-black bg-card p-5 shadow-retro-lg sm:p-7 md:p-9">
+      <section className="relative overflow-hidden border border-border bg-card p-5 shadow-retro-lg sm:p-7 md:p-9">
         <div
           aria-hidden
           className="retro-stripes pointer-events-none absolute inset-0 opacity-20"
         />
         <div className="relative z-10 space-y-3">
-          <p className="inline-flex border-2 border-black bg-destructive px-3 py-1 font-pixel text-xs uppercase text-destructive-foreground sm:text-sm">
+          <p className="inline-flex border border-border bg-destructive px-3 py-1 font-pixel text-xs uppercase text-destructive-foreground sm:text-sm">
             Error 500
           </p>
           <h1 className="font-display text-4xl uppercase leading-none sm:text-5xl md:text-6xl text-destructive">
@@ -37,14 +37,14 @@ export default function GlobalError({
           <div className="flex flex-wrap gap-3 pt-2">
             <Button
               onClick={() => reset()}
-              className="border-4 border-black uppercase"
+              className="border border-border uppercase"
             >
               Retry Connection
             </Button>
             <Button
               asChild
               variant="secondary"
-              className="border-4 border-black uppercase"
+              className="border border-border uppercase"
             >
               <Link href="/">Back To Home</Link>
             </Button>

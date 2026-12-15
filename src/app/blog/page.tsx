@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Card } from "@/components/retroui/Card";
-import { hasDatabaseUrl } from "@/lib/server/database";
-import { prisma } from "@/lib/server/prisma";
+import { WritingList } from "@/components/portfolio/writing-list";
+import { getPublishedPosts } from "@/lib/server/blog-posts";
 import { siteUrl } from "@/lib/site-config";
 
 const blogOgImageUrl = `${siteUrl}/blog/opengraph-image`;
@@ -49,36 +47,6 @@ export const metadata: Metadata = {
 
 function serializeJsonLd(value: unknown): string {
   return JSON.stringify(value).replace(/</g, "\\u003c");
-}
-
-async function getPublishedPosts() {
-  if (!hasDatabaseUrl()) {
-    return [];
-  }
-
-  return prisma.blogPost.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: [{ publishedAt: "desc" }, { updatedAt: "desc" }],
-    select: {
-      id: true,
-      title: true,
-      slug: true,
-      excerpt: true,
-      tags: true,
-      publishedAt: true,
-      updatedAt: true,
-    },
-  });
-}
-
-function formatDate(value: Date | null) {
-  if (!value) {
-    return "Draft";
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    dateStyle: "medium",
-  }).format(value);
 }
 
 export default async function BlogPage() {
@@ -133,77 +101,20 @@ export default async function BlogPage() {
   };
 
   return (
-    <div className="space-y-6 pb-16">
+    <div className="space-y-10 pb-16">
       <script type="application/ld+json">{serializeJsonLd(blogJsonLd)}</script>
       <script type="application/ld+json">
         {serializeJsonLd(breadcrumbJsonLd)}
       </script>
 
-      <section className="border-4 border-black bg-card p-4 shadow-retro-lg sm:p-6 md:p-8">
-        <h1 className="font-pixel text-3xl uppercase sm:text-4xl md:text-5xl">
-          Blog
-        </h1>
-        <p className="mt-3 max-w-3xl text-sm font-medium leading-relaxed sm:text-base">
-          Notes on engineering delivery, integrations, Linux VPS operations,
-          debugging work, and practical product execution.
+      <header className="space-y-3">
+        <h1 className="text-3xl font-semibold tracking-tight">Writing / Notes</h1>
+        <p className="text-muted-foreground">
+          Notes on delivery, integrations, and Linux VPS operations.
         </p>
-      </section>
+      </header>
 
-      {posts.length > 0 ? (
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {posts.map((post) => (
-            <Card
-              key={post.id}
-              className="border-4 border-black bg-card shadow-retro-md"
-            >
-              <Card.Content className="space-y-3">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="retro-badge text-[10px] sm:text-xs">
-                    Published
-                  </span>
-                  <span className="text-xs font-black uppercase text-muted-foreground">
-                    {formatDate(post.publishedAt)}
-                  </span>
-                </div>
-                <h2 className="font-display text-2xl uppercase">
-                  <Link href={`/blog/${post.slug}`} className="hover:underline">
-                    {post.title}
-                  </Link>
-                </h2>
-                <p className="font-medium leading-relaxed">{post.excerpt}</p>
-                {post.tags.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="retro-badge text-[10px] sm:text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="inline-flex border-4 border-black bg-primary px-4 py-2 text-sm font-black uppercase text-primary-foreground shadow-retro-sm transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
-                >
-                  Read Entry
-                </Link>
-              </Card.Content>
-            </Card>
-          ))}
-        </section>
-      ) : (
-        <section className="border-4 border-black bg-primary p-6 shadow-retro-lg sm:p-8">
-          <h2 className="font-display text-3xl uppercase text-primary-foreground sm:text-4xl">
-            No Published Entries Yet
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-primary-foreground/90 sm:text-base">
-            The admin workflow is already enabled. As soon as a post is created
-            and marked as published from the panel, it will appear here.
-          </p>
-        </section>
-      )}
+      <WritingList posts={posts} />
     </div>
   );
 }

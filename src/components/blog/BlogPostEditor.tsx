@@ -109,7 +109,7 @@ export function BlogPostEditor({
               type="text"
               name="title"
               defaultValue={post?.title}
-              className="h-11 w-full border-4 border-black bg-background px-3 font-medium shadow-retro-sm"
+              className="h-11 w-full border border-border bg-background px-3 font-medium shadow-retro-sm"
               required
             />
           </label>
@@ -121,7 +121,7 @@ export function BlogPostEditor({
               name="slug"
               defaultValue={post?.slug}
               placeholder="my-first-post"
-              className="h-11 w-full border-4 border-black bg-background px-3 font-medium shadow-retro-sm"
+              className="h-11 w-full border border-border bg-background px-3 font-medium shadow-retro-sm"
               required
             />
           </label>
@@ -132,20 +132,20 @@ export function BlogPostEditor({
               name="excerpt"
               rows={3}
               defaultValue={post?.excerpt}
-              className="w-full border-4 border-black bg-background px-3 py-2 font-medium shadow-retro-sm"
+              className="w-full border border-border bg-background px-3 py-2 font-medium shadow-retro-sm"
               required
             />
           </label>
 
           <div className="space-y-2">
             <span className="text-sm font-black uppercase">Content</span>
-            <div className="flex flex-wrap gap-2 border-4 border-black bg-muted p-2 shadow-retro-sm">
+            <div className="flex flex-wrap gap-2 border border-border bg-muted p-2 shadow-retro-sm">
               {toolbar.map((item) => (
                 <button
                   key={item.format}
                   type="button"
                   onClick={() => applyFormat(item.format)}
-                  className="border-2 border-black bg-card px-3 py-1 text-xs font-black uppercase shadow-retro-sm transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+                  className="border border-border bg-card px-3 py-1 text-xs font-black uppercase shadow-retro-sm transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
                 >
                   {item.label}
                 </button>
@@ -157,7 +157,7 @@ export function BlogPostEditor({
               rows={22}
               value={content}
               onChange={(event) => setContent(event.target.value)}
-              className="min-h-[520px] w-full border-4 border-black bg-background px-3 py-2 font-mono text-sm leading-relaxed shadow-retro-sm"
+              className="min-h-[520px] w-full border border-border bg-background px-3 py-2 font-mono text-sm leading-relaxed shadow-retro-sm"
               required
             />
           </div>
@@ -169,7 +169,7 @@ export function BlogPostEditor({
             <select
               name="status"
               defaultValue={post?.status ?? "DRAFT"}
-              className="h-11 w-full border-4 border-black bg-background px-3 font-black uppercase shadow-retro-sm"
+              className="h-11 w-full border border-border bg-background px-3 font-black uppercase shadow-retro-sm"
             >
               <option value="DRAFT">Draft</option>
               <option value="PUBLISHED">Published</option>
@@ -183,11 +183,11 @@ export function BlogPostEditor({
               name="tags"
               defaultValue={post?.tags?.join(", ")}
               placeholder="nextjs, docker, postgres"
-              className="h-11 w-full border-4 border-black bg-background px-3 font-medium shadow-retro-sm"
+              className="h-11 w-full border border-border bg-background px-3 font-medium shadow-retro-sm"
             />
           </label>
 
-          <div className="border-4 border-black bg-background p-3 shadow-retro-sm">
+          <div className="border border-border bg-background p-3 shadow-retro-sm">
             <p className="text-sm font-black uppercase text-muted-foreground">
               Preview
             </p>
@@ -200,7 +200,7 @@ export function BlogPostEditor({
 
       <button
         type="submit"
-        className="inline-flex items-center justify-center border-4 border-black bg-primary px-4 py-2 text-sm font-black uppercase text-primary-foreground shadow-retro-sm"
+        className="inline-flex items-center justify-center border border-border bg-primary px-4 py-2 text-sm font-black uppercase text-primary-foreground shadow-retro-sm"
       >
         {submitLabel}
       </button>

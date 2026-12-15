@@ -35,7 +35,7 @@ export function HomeDeliveryProcess() {
         {processSteps.map((step, index) => (
           <Card
             key={step.title}
-            className="h-full border-4 border-black bg-card shadow-retro-md"
+            className="h-full border border-border bg-card shadow-retro-md"
           >
             <Card.Header>
               <p className="retro-badge w-max text-[10px] sm:text-xs">

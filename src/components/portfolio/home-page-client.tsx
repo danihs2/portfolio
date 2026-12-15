@@ -1,31 +1,19 @@
 "use client";
 
+import { MotionConfig, motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { HeroFloatingBadges } from "@/components/portfolio/hero-floating-badges";
-import { HyperNameReveal } from "@/components/portfolio/hyper-name-reveal";
-import { StatsMarquee } from "@/components/portfolio/stats-marquee";
-import { BentoCard, BentoGrid } from "@/components/retroui/Bento";
 import { Button } from "@/components/retroui/Button";
 import { Card } from "@/components/retroui/Card";
-import { Github, Linkedin, Mail } from "@/components/retroui/icons";
 import { links } from "@/lib/link-items";
 import type { GitHubOverviewPayload, HackatimePayload } from "@/lib/portfolio-types";
-import { githubUrl, hackatimeUrl, linkedinUrl, siteHost } from "@/lib/site-config";
+import { githubUrl, linkedinUrl } from "@/lib/site-config";
 
 const GithubOverviewBento = dynamic(
   () =>
     import("@/components/portfolio/github-overview-bento").then(
       (m) => m.GithubOverviewBento,
-    ),
-  { ssr: false },
-);
-
-const HackatimeBento = dynamic(
-  () =>
-    import("@/components/portfolio/hackatime-bento").then(
-      (m) => m.HackatimeBento,
     ),
   { ssr: false },
 );
@@ -43,6 +31,21 @@ const RetroTerminalSection = dynamic(
     ),
   { ssr: false },
 );
+
+const executionSnapshot = [
+  {
+    title: "Product and Platform Delivery",
+    text: "I build applications that balance user experience, maintainable architecture, and practical business operations.",
+  },
+  {
+    title: "APIs, Webhooks, and External Systems",
+    text: "I integrate payment flows, REST APIs, webhook processing, and third-party services into stable backend workflows.",
+  },
+  {
+    title: "Linux VPS Deployment Ownership",
+    text: "I manage deployment tasks such as SSH, Nginx, SSL, DNS, and release validation for production-ready delivery.",
+  },
+] as const;
 
 const highlights = [
   {
@@ -106,184 +109,109 @@ export function HomePageClient({
 }: HomePageClientProps) {
   return (
     <div className="-mt-3 space-y-8 pb-16 sm:mt-0 sm:space-y-14">
-      <StatsMarquee />
-
-      <section
-        className="relative overflow-visible border-4 border-black bg-card shadow-retro-lg"
-        data-home-reveal
-      >
-        <div
-          aria-hidden
-          className="retro-stripes pointer-events-none absolute inset-0 opacity-20"
+      <header className="flex flex-col items-center space-y-5 text-center">
+        <Image
+          src="/myprofile2.png"
+          alt="Daniel Hachac Salas"
+          width={320}
+          height={320}
+          priority
+          className="h-48 w-48 rounded-full border border-border object-cover object-top sm:h-64 sm:w-64 md:h-72 md:w-72"
         />
-        <div className="hidden sm:block">
-          <HeroFloatingBadges />
+        <h1 className="text-4xl font-semibold tracking-tight">Daniel Salas</h1>
+        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Full-stack developer. I build maintainable applications and
+          integrations, and run the infrastructure they ship on: Linux VPS,
+          Nginx, SSL, and production releases. Practical execution, no
+          inflated promises.
+        </p>
+        <p className="font-mono text-sm">
+          Architect · Integrate · Deploy · Maintain
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button asChild>
+            <Link href="/contact">Contact Me</Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link href="/project">View Projects</Link>
+          </Button>
         </div>
+      </header>
 
-        <div className="relative z-10 overflow-hidden border-4 border-black bg-card">
-          <div className="flex items-center justify-between border-b-4 border-black bg-[#d7d7d7] px-2 py-2 text-black sm:px-3 dark:bg-[#2f2f2f] dark:text-white">
-            <p className="font-pixel text-[11px] font-black sm:text-xs">
-              {siteHost}
-            </p>
-            <div className="flex gap-2">
-              <span className="inline-flex h-5 w-5 items-center justify-center border-2 border-black bg-[#ffd146] text-[#5c3d00] text-[10px] font-black shadow-retro-sm sm:h-6 sm:w-6 sm:text-xs">
-                -
-              </span>
-              <span className="inline-flex h-5 w-5 items-center justify-center border-2 border-black bg-[#52d46b] text-[#0d4f1a] text-[10px] font-black shadow-retro-sm sm:h-6 sm:w-6 sm:text-xs">
-                +
-              </span>
-              <span className="inline-flex h-5 w-5 items-center justify-center border-2 border-black bg-[#ff6e6e] text-[#6b1010] text-[10px] font-black shadow-retro-sm sm:h-6 sm:w-6 sm:text-xs">
-                x
-              </span>
-            </div>
-          </div>
-
-          <div className="grid gap-4 p-2 sm:gap-6 sm:p-5 md:grid-cols-[1.2fr_0.8fr] md:gap-8 md:p-10">
-            <div className="order-2 space-y-4 md:order-1 md:space-y-6">
-              <h1 className="font-display uppercase leading-[1.1]">
-                <span className="block text-[clamp(0.95rem,6vw,2.5rem)] sm:text-[clamp(1.7rem,5.2vw,3.8rem)]">
-                  Full-Stack Delivery By
-                </span>
-                <span className="mt-1 block text-[clamp(1.05rem,8vw,3rem)] sm:text-[clamp(1.8rem,5.6vw,4.4rem)]">
-                  <span className="retro-curve-underline">
-                    <HyperNameReveal text="Daniel Salas." />
-                  </span>
-                </span>
-              </h1>
-              <p className="max-w-2xl border-l-4 border-black pl-3 text-xs font-medium leading-relaxed sm:pl-4 sm:text-sm md:text-lg">
-                I build maintainable applications, integrations, and VPS-backed
-                deployments for businesses that need practical execution, not
-                inflated promises.
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button
-                  size="lg"
-                  asChild
-                  className="w-full border-4 border-black px-4 py-2 text-sm font-black uppercase tracking-wide shadow-retro retro-press sm:w-auto sm:px-6 sm:py-3 sm:text-base"
-                >
-                  <Link href="/contact">Contact Me</Link>
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  asChild
-                  className="w-full border-4 border-black px-4 py-2 text-sm font-black uppercase tracking-wide shadow-retro retro-press sm:w-auto sm:px-6 sm:py-3 sm:text-base"
-                >
-                  <Link href="/project">View Projects</Link>
-                </Button>
-              </div>
-            </div>
-
-            <div className="order-1 mx-auto w-full max-w-56 border-4 border-black bg-primary p-2 shadow-retro-md sm:max-w-xs sm:p-3 md:order-2 md:max-w-sm">
-              <div className="border-4 border-black bg-card p-0">
-                <Image
-                  src="/myprofile2.png"
-                  alt="Daniel Hachac Salas"
-                  width={384}
-                  height={384}
-                  priority
-                  className="block h-full w-full object-cover"
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-center gap-3">
-                <Link
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="retro-social-icon"
-                  aria-label="GitHub profile"
-                >
-                  <Github className="h-4 w-4" />
-                </Link>
-                <Link
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="retro-social-icon"
-                  aria-label="LinkedIn profile"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="mailto:danielhachac@gmail.com"
-                  className="retro-social-icon"
-                  aria-label="Email Daniel Hachac Salas"
-                >
-                  <Mail className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="space-y-4" data-home-reveal>
+      <section className="space-y-4 border-t border-border pt-10" data-home-reveal>
         <h2 className="font-display text-3xl uppercase sm:text-4xl">
           Execution Snapshot
         </h2>
-        <BentoGrid>
-          <BentoCard className="min-h-48 h-full sm:col-span-1 lg:col-span-2">
-            <p className="font-display text-xl uppercase sm:text-2xl">
-              Product and Platform Delivery
-            </p>
-            <p className="mt-3 font-medium leading-relaxed">
-              I build applications that balance user experience, maintainable
-              architecture, and practical business operations.
-            </p>
-          </BentoCard>
-          <BentoCard className="min-h-48 h-full sm:col-span-1 lg:col-span-2">
-            <p className="font-display text-xl uppercase">
-              APIs, Webhooks, and External Systems
-            </p>
-            <p className="mt-2 text-sm font-medium">
-              I integrate payment flows, REST APIs, webhook processing, and
-              third-party services into stable backend workflows.
-            </p>
-          </BentoCard>
-          <BentoCard className="min-h-48 h-full sm:col-span-1 lg:col-span-2">
-            <p className="font-display text-xl uppercase">
-              Linux VPS Deployment Ownership
-            </p>
-            <p className="mt-2 text-sm font-medium">
-              I manage deployment tasks such as SSH, Nginx, SSL, DNS, and
-              release validation for production-ready delivery.
-            </p>
-          </BentoCard>
-        </BentoGrid>
+        <MotionConfig reducedMotion="user">
+        <ol className="divide-y divide-border border-y border-border">
+          {executionSnapshot.map((item, i) => (
+            <motion.li
+              key={item.title}
+              className="grid gap-1 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4"
+              initial={{ opacity: 0, x: 120 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.5 }}
+              transition={{ duration: 0.7, delay: i * 0.15, ease: "easeOut" }}
+            >
+              <span className="font-mono text-sm text-muted-foreground">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="space-y-1">
+                <h3 className="text-lg font-semibold tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="leading-relaxed text-muted-foreground">
+                  {item.text}
+                </p>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+        </MotionConfig>
       </section>
 
-      <section className="space-y-4" data-home-reveal>
+      <section className="space-y-4 border-t border-border pt-10" data-home-reveal>
         <h2 className="font-display text-3xl uppercase sm:text-4xl">
           Core Strengths
         </h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {highlights.map((item) => (
-            <Card
-              key={item.title}
-              className="w-full border-4 border-black bg-card shadow-retro-md retro-press"
-            >
-              <Card.Header>
-                <Card.Title className="font-display text-2xl uppercase">
-                  {item.title}
-                </Card.Title>
-              </Card.Header>
-              <Card.Content>
-                <p className="font-medium leading-relaxed">{item.text}</p>
-              </Card.Content>
-            </Card>
-          ))}
-        </div>
+        <MotionConfig reducedMotion="user">
+          <div className="flex snap-x gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-4 lg:overflow-visible">
+            {highlights.map((item, i) => (
+              <motion.div
+                key={item.title}
+                className="w-64 shrink-0 snap-start lg:w-auto"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.3 }}
+                transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
+              >
+                <Card className="h-full w-full border border-border bg-card shadow-retro-md retro-press">
+                  <Card.Header>
+                    <Card.Title className="font-display text-lg uppercase">
+                      {item.title}
+                    </Card.Title>
+                  </Card.Header>
+                  <Card.Content>
+                    <p className="text-sm font-medium leading-relaxed">
+                      {item.text}
+                    </p>
+                  </Card.Content>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </MotionConfig>
       </section>
 
-      <section className="space-y-4" data-home-reveal>
+      <section className="space-y-4 border-t border-border pt-10" data-home-reveal>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-display text-3xl uppercase sm:text-4xl">
+          <h2 id="projects" className="scroll-mt-24 font-display text-3xl uppercase sm:text-4xl">
             Featured Projects
           </h2>
           <Button
             asChild
             variant="secondary"
-            className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+            className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
           >
             <Link href="/project">View All</Link>
           </Button>
@@ -291,7 +219,7 @@ export function HomePageClient({
         <ProjectsGrid compact limit={3} />
       </section>
 
-      <section className="space-y-4" data-home-reveal>
+      <section className="space-y-4 border-t border-border pt-10" data-home-reveal>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-display text-3xl uppercase sm:text-4xl">
             Blog
@@ -299,12 +227,12 @@ export function HomePageClient({
           <Button
             asChild
             variant="secondary"
-            className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+            className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
           >
             <Link href="/blog">Coming Soon</Link>
           </Button>
         </div>
-        <Card className="border-4 border-black bg-card shadow-retro-md">
+        <Card className="border border-border bg-card shadow-retro-md">
           <Card.Content className="space-y-3">
             <p className="font-display text-2xl uppercase">Editorial Queue</p>
             <p className="font-medium leading-relaxed">
@@ -316,7 +244,7 @@ export function HomePageClient({
         </Card>
       </section>
 
-      <section className="space-y-4" data-home-reveal>
+      <section className="space-y-4 border-t border-border pt-10" data-home-reveal>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-display text-3xl uppercase sm:text-4xl">
             Github Stats
@@ -324,7 +252,7 @@ export function HomePageClient({
           <Button
             asChild
             variant="secondary"
-            className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+            className="w-full border border-border shadow-retro-sm sm:w-auto uppercase"
           >
             <Link href={githubUrl} target="_blank" rel="noreferrer noopener">
               View Full GitHub Profile
@@ -338,31 +266,11 @@ export function HomePageClient({
         <GithubOverviewBento stats={initialGitHubOverview ?? null} />
       </section>
 
-      <section className="space-y-4" data-home-reveal>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-display text-3xl uppercase sm:text-4xl">
-            {process.env.NEXT_PUBLIC_CODING_STATS_PROVIDER === "hackatime"
-              ? "Hackatime Insights"
-              : "Wakatime Insights"}
-          </h2>
-          <Button
-            asChild
-            variant="secondary"
-            className="w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
-          >
-            <Link href={hackatimeUrl} target="_blank" rel="noreferrer noopener">
-              View Coding Profile
-            </Link>
-          </Button>
-        </div>
-        <HackatimeBento stats={initialHackatime ?? null} />
-      </section>
-
       <div data-home-reveal>
         <RetroTerminalSection />
       </div>
 
-      <section className="space-y-4" data-home-reveal>
+      <section className="space-y-4 border-t border-border pt-10" data-home-reveal>
         <h2 className="font-display text-3xl uppercase sm:text-4xl">
           Connect Hub
         </h2>
@@ -370,7 +278,7 @@ export function HomePageClient({
           {links.map((item) => (
             <Card
               key={item.name}
-              className="flex h-full w-full flex-col border-4 border-black bg-card shadow-retro-md retro-press"
+              className="flex h-full w-full flex-col border border-border bg-card shadow-retro-md retro-press"
             >
               <Card.Header className="min-h-36 flex-1">
                 <Card.Title className="font-display text-xl uppercase">
@@ -383,7 +291,7 @@ export function HomePageClient({
               <Card.Content className="pt-0">
                 <Button
                   asChild
-                  className="w-full border-4 border-black shadow-retro-sm uppercase"
+                  className="w-full border border-border shadow-retro-sm uppercase"
                 >
                   <Link
                     href={item.href}
@@ -404,15 +312,15 @@ export function HomePageClient({
       </section>
 
       <section
-        className="border-4 border-black bg-primary p-6 shadow-retro-lg sm:p-8 md:p-10"
+        className="border-t border-border pt-10"
         data-home-reveal
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-3">
-            <h2 className="font-display text-3xl uppercase text-primary-foreground sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-3xl uppercase text-foreground sm:text-4xl md:text-5xl">
               Let&apos;s Build
             </h2>
-            <p className="max-w-xl text-sm font-medium leading-relaxed text-primary-foreground/90 sm:text-base">
+            <p className="max-w-xl text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
               If you need help shipping a feature, integrating a backend, or
               getting a VPS deployment into production, send the project details
               and I will respond with the next practical step.
@@ -422,7 +330,7 @@ export function HomePageClient({
             <Button
               size="lg"
               asChild
-              className="w-full border-4 border-black bg-card px-6 py-3 font-black uppercase text-card-foreground shadow-retro retro-press sm:w-auto"
+              className="w-full border border-border bg-card px-6 py-3 font-black uppercase text-card-foreground shadow-retro retro-press sm:w-auto"
             >
               <Link href="/contact">Contact Me</Link>
             </Button>
@@ -430,7 +338,7 @@ export function HomePageClient({
               size="lg"
               variant="secondary"
               asChild
-              className="w-full border-4 border-black px-6 py-3 font-black uppercase shadow-retro retro-press sm:w-auto"
+              className="w-full border border-border px-6 py-3 font-black uppercase shadow-retro retro-press sm:w-auto"
             >
               <Link href={linkedinUrl} target="_blank" rel="noreferrer noopener">
                 LinkedIn
@@ -440,13 +348,13 @@ export function HomePageClient({
         </div>
       </section>
 
-      <section className="space-y-4" data-home-reveal>
+      <section className="space-y-4 border-t border-border pt-10" data-home-reveal>
         <h2 className="font-display text-3xl uppercase sm:text-4xl">FAQ</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqItems.map((item) => (
             <Card
               key={item.question}
-              className="flex h-full w-full flex-col border-4 border-black bg-card shadow-retro-md retro-press"
+              className="flex h-full w-full flex-col border border-border bg-card shadow-retro-md retro-press"
             >
               <Card.Header>
                 <Card.Title className="font-display text-xl uppercase">
@@ -458,7 +366,7 @@ export function HomePageClient({
                 {item.ctaHref && item.ctaLabel ? (
                   <Button
                     asChild
-                    className="mt-auto w-full border-4 border-black shadow-retro-sm sm:w-auto uppercase"
+                    className="mt-auto w-full border border-border shadow-retro-sm sm:w-auto uppercase"
                   >
                     <Link href={item.ctaHref}>{item.ctaLabel}</Link>
                   </Button>
